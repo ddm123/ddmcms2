@@ -2,6 +2,7 @@
 
 namespace Cms\Block\Adminhtml\Widget;
 
+use Core\Model\Attribute;
 use Admin\Block\Widget\Form;
 use Cms\Model\Widget;
 use Ddm;
@@ -46,9 +47,9 @@ class Edit extends Form
     }
 
     /**
-     * @return Widget
+     * @return Widget|null
      */
-    public function getWidgetModel(): Widget
+    public function getWidgetModel(): ?Widget
     {
         return Ddm::registry('widget');
     }
@@ -67,11 +68,11 @@ class Edit extends Form
     }
 
     /**
-     * @param array $attribute
-     * @param Widget $widget
+     * @param Attribute $attribute
+     * @param Widget|null $widget
      * @return array
      */
-    protected function _getElementConfig(array $attribute, Widget $widget): array
+    protected function _getElementConfig(Attribute $attribute, ?Widget $widget): array
     {
         $config = ['label' => Ddm::getTranslate('cms')->translate($attribute->frontend_label), 'id' => 'widget-' . $attribute->attribute_code, 'type' => $attribute->frontend_type, 'name' => 'widget[' . $attribute->attribute_code . ']', 'verify' => $attribute->is_required ? 1 : null, 'value' => $widget ? $widget->{$attribute->attribute_code} : '', 'notice' => $attribute->note ? Ddm::getTranslate('cms')->translate($attribute->note) : null, 'style' => $attribute->frontend_type == 'text' || $attribute->frontend_type == 'textarea' ? 'width:99%;' : null];
         if ($attribute->frontend_type == 'radio') {

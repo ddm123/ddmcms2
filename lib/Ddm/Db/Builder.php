@@ -112,11 +112,11 @@ class Builder
     /**
      * 查询多行
      *
-     * @param string|array $columns
+     * @param string|array|null $columns
      * @param string|\Closure|null $indexBy
      * @return array
      */
-    public function get(string|array $columns = [], string|\Closure|null $indexBy = null): array
+    public function get(string|array|null $columns = null, string|\Closure|null $indexBy = null): array
     {
         if ($columns) {
             $this->select($columns);
@@ -143,10 +143,10 @@ class Builder
     /**
      * 查询一行
      *
-     * @param string|array $columns
+     * @param string|array|null $columns
      * @return array|null
      */
-    public function first(string|array $columns = []): ?array
+    public function first(string|array|null $columns = null): ?array
     {
         $rows = $this->limit(1, 0)->get($columns);
         return $rows ? $rows[0] : null;
@@ -167,11 +167,11 @@ class Builder
     /**
      * 获取某一列的值列表
      *
-     * @param string $column
+     * @param string|Expression $column
      * @param string|null $key
      * @return array
      */
-    public function pluck(string $column, ?string $key = null): array
+    public function pluck(string|Expression $column, ?string $key = null): array
     {
         $this->_columns = $key === null ? ['v' => $column] : ['v' => $column, 'k' => $key];
         $bindings = [];
@@ -193,10 +193,10 @@ class Builder
     /**
      * 获取单个值
      *
-     * @param string $column
+     * @param string|Expression $column
      * @return string|null|false 如果没有查询到任何记录则返回false
      */
-    public function value(string $column): string|null|false
+    public function value(string|Expression $column): string|null|false
     {
         $bindings = [];
         $this->_columns = ['v' => $column];
@@ -385,11 +385,11 @@ class Builder
     }
 
     /**
-     * @param string|\Ddm\Db\Expression $column
+     * @param string|\Ddm\Db\Expression|null $column
      * @param string $direction
      * @return $this
      */
-    public function orderBy(string|Expression $column, string $direction = 'asc'): static
+    public function orderBy(string|Expression|null $column, string $direction = 'asc'): static
     {
         if ($column === null) {
             $this->_orders[] = 'NULL';
@@ -469,38 +469,38 @@ class Builder
     }
 
     /**
-     * @param string $table
+     * @param string|array $table
      * @param string|\Closure $first
      * @param string|null $operator
      * @param string|null $second
      * @param string $type
      * @return \Ddm\Db\Builder
      */
-    public function join(string $table, string|\Closure $first, ?string $operator = null, ?string $second = null, string $type = 'inner'): Builder
+    public function join(string|array $table, string|\Closure $first, ?string $operator = null, ?string $second = null, string $type = 'inner'): Builder
     {
         return $this->_addJoin($table, $first, $operator, $second, $type);
     }
 
     /**
-     * @param string $table
+     * @param string|array $table
      * @param string|\Closure $first
      * @param string|null $operator
      * @param string|null $second
      * @return \Ddm\Db\Builder
      */
-    public function leftJoin(string $table, string|\Closure $first, ?string $operator = null, ?string $second = null): Builder
+    public function leftJoin(string|array $table, string|\Closure $first, ?string $operator = null, ?string $second = null): Builder
     {
         return $this->_addJoin($table, $first, $operator, $second, 'left');
     }
 
     /**
-     * @param string $table
+     * @param string|array $table
      * @param string|\Closure $first
      * @param string|null $operator
      * @param string|null $second
      * @return \Ddm\Db\Builder
      */
-    public function rightJoin(string $table, string|\Closure $first, ?string $operator = null, ?string $second = null): Builder
+    public function rightJoin(string|array $table, string|\Closure $first, ?string $operator = null, ?string $second = null): Builder
     {
         return $this->_addJoin($table, $first, $operator, $second, 'right');
     }
@@ -655,14 +655,14 @@ class Builder
     }
 
     /**
-     * @param string $table
+     * @param string|array $table
      * @param string|\Closure $first
      * @param string|null $operator
      * @param string|null $second
      * @param string $type
      * @return $this
      */
-    protected function _addJoin(string $table, string|\Closure $first, ?string $operator, ?string $second, string $type): static
+    protected function _addJoin(string|array $table, string|\Closure $first, ?string $operator, ?string $second, string $type): static
     {
         list($table, $alias, $isPrefixIncluded) = self::splitTableAlias($table);
         $join = new JoinClause($isPrefixIncluded ? $table : Db::getTable($table), $type, $alias);
@@ -979,25 +979,18 @@ class Builder
      *
      * @param string|array $name
      * @param bool $isPrefixIncluded 表名是否已包含前缀
-     * @return array [$table, $alias, $isPrefixIncluded]
+     * @return array [string $table, string $alias, bool $isPrefixIncluded]
      */
     public static function splitTableAlias(string|array $name, bool $isPrefixIncluded = false): array
     {
         $alias = null;
         if (is_array($name)) {
-            $i = 0;
-            foreach ($name as $k => $v) {
-                if ($i === 0) {
-                    $name = $v;
-                    if (is_string($k)) {
-                        $alias = $k;
-                    }
-                } else {
-                    $isPrefixIncluded = (bool) $v;
-                    break;
-                }
-                $i++;
-            }
+            $k = key($name);
+            $v = current($name);
+            if (is_string($k)) $alias = $k;
+
+            $isPrefixIncluded = (bool) next($name);
+            $name = trim((string) $v);
         } else {
             $name = trim((string) $name);
             $parts = preg_split('/\s+AS\s+/i', $name, 2);

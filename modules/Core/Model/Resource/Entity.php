@@ -2,7 +2,8 @@
 
 namespace Core\Model\Resource;
 
-use Core\Model\AbstractModel as ModelAbstractModel;
+use Core\Model\AbstractModel;
+use Core\Model\Resource\AbstractModelResource;
 use Core\Model\Attribute;
 use Core\Model\Entity as ModelEntity;
 use Ddm\Db;
@@ -14,16 +15,16 @@ use Ddm\Db;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-abstract class Entity extends AbstractModel
+abstract class Entity extends AbstractModelResource
 {
 
     protected mixed $_attributeTables = null;
 
     /**
-     * @param ModelAbstractModel $model
+     * @param ModelEntity $model
      * @return $this
      */
-    protected function _afterSave(ModelAbstractModel $model): static
+    protected function _afterSave(AbstractModel $model): static
     {
         $this->_saveAttributes($model);
         return parent::_afterSave($model);
@@ -45,7 +46,7 @@ abstract class Entity extends AbstractModel
         return $this;
     }
 
-    protected function _afterDelete(ModelAbstractModel $object): static
+    protected function _afterDelete(AbstractModel $object): static
     {
         if ($id = (int) $object->getId()) {
             foreach ($this->getAttributeTables($object) as $table) {

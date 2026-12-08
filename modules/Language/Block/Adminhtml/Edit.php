@@ -35,9 +35,9 @@ class Edit extends Form
     }
 
     /**
-     * @return Language
+     * @return Language|null
      */
-    public function getLanguage(): Language
+    public function getLanguage(): ?Language
     {
         return Ddm::registry('language');
     }

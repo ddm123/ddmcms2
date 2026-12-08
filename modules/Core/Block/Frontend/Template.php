@@ -2,7 +2,6 @@
 
 namespace Core\Block\Frontend;
 
-use Core\Block\Template as BlockTemplate;
 use Ddm;
 use Ddm\Notice;
 
@@ -13,7 +12,7 @@ use Ddm\Notice;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Template extends BlockTemplate
+class Template extends \Core\Block\Template
 {
 
     /**
@@ -88,10 +87,18 @@ class Template extends BlockTemplate
     protected function _construct(): static
     {
         parent::_construct();
+
         $this->title = Ddm::getConfig()->getConfigValue('web/base/web_name');
-        $breadcrumb = $this->createBlock('core', 'frontend_breadcrumbs')->addCrumb(['label' => Ddm::getTranslate('core')->translate('首页'), 'link' => Ddm::getHomeUrl()])->isFetch(false);
+
+        /** @var \Core\Block\Frontend\Breadcrumbs $breadcrumb */
+        $breadcrumb = $this->createBlock('core', 'frontend.breadcrumbs');
+        $breadcrumb->addCrumb(['label' => Ddm::getTranslate('core')->translate('首页'), 'link' => Ddm::getHomeUrl()]);
+        $breadcrumb->isFetch(false);
         $this->addBlock($breadcrumb, 'breadcrumbs');
-        $this->addBlock($this->createBlock('core', 'notice')->isFetch(false)->setNotice(new Notice(true)), 'notice');
+
+        /** @var \Core\Block\Notice $notice */
+        $notice = $this->createBlock('core', 'notice');
+        $this->addBlock($notice->isFetch(false)->setNotice(new Notice(true)), 'notice');
         return $this;
     }
 }

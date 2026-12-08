@@ -2,9 +2,9 @@
 
 namespace Core\Block\Frontend\List;
 
-use Core\Block\AbstractModel as BlockAbstractModel;
 use Core\Block\Pagelink;
-use Core\Model\AbstractModel as ModelAbstractModel;
+use Core\Model\AbstractModel;
+use Core\Block\Frontend\Template;
 
 /**
  * 这不是一个自由软件！您只能在不用于商业目的的前提下对程序代码进行修改和使用；
@@ -13,29 +13,37 @@ use Core\Model\AbstractModel as ModelAbstractModel;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-abstract class AbstractModel extends BlockAbstractModel
+abstract class AbstractBlock extends \Core\Block\AbstractBlock
 {
 
     protected string $_pageVarName = 'p';
 
     protected int $_pageSize = 20;
 
-    protected mixed $_orderBy = null;
+    protected ?string $_orderBy = null;
 
-    protected mixed $_totalRows = null;
+    protected ?int $_totalRows = null;
 
-    protected mixed $_list = null;
+    protected ?array $_list = null;
 
-    protected mixed $_modelObject = null;
+    protected ?AbstractModel $_modelObject = null;
 
-    protected mixed $_pageLinkBlock = null;
+    protected ?Pagelink $_pageLinkBlock = null;
 
     protected int $_startRowNumber = 1;
 
     /**
-     * @return ModelAbstractModel
+     * @return AbstractModel
      */
-    abstract public function getModelObject(): ModelAbstractModel;
+    abstract public function getModelObject(): AbstractModel;
+
+    /**
+     * @return \Core\Block\Frontend\Template
+     */
+    public function getTemplateObject(): Template
+    {
+        return $this->_templateObject === null ? Template::singleton() : $this->_templateObject;
+    }
 
     /**
      * @param string $pageVarName
@@ -71,10 +79,10 @@ abstract class AbstractModel extends BlockAbstractModel
     }
 
     /**
-     * @param ModelAbstractModel $model
+     * @param AbstractModel $model
      * @return $this
      */
-    public function setModelObject(ModelAbstractModel $model): static
+    public function setModelObject(AbstractModel $model): static
     {
         $this->_modelObject = $model;
         return $this;
@@ -109,7 +117,11 @@ abstract class AbstractModel extends BlockAbstractModel
      */
     public function getPageLinkBlock(): Pagelink
     {
-        return $this->_pageLinkBlock === null ? $this->_pageLinkBlock = $this->createBlock('Core', 'Pagelink')->setPageVarName($this->getPageVarName()) : $this->_pageLinkBlock;
+        if ($this->_pageLinkBlock === null) {
+            $this->_pageLinkBlock = $this->createBlock('Core', 'Pagelink');
+            $this->_pageLinkBlock->setPageVarName($this->getPageVarName());
+        }
+        return $this->_pageLinkBlock;
     }
 
     /**

@@ -2,7 +2,7 @@
 
 namespace Cms\Controller\Adminhtml;
 
-use Admin\Controller\AbstractModel;
+use Admin\Controller\AbstractController;
 use Admin\Model\Group;
 use Cms\Model\Onepage;
 use Ddm;
@@ -17,7 +17,7 @@ use Ddm\Request;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Index extends AbstractModel
+class Index extends AbstractController
 {
 
     protected bool $_languageId = false;
@@ -27,17 +27,26 @@ class Index extends AbstractModel
      */
     protected function _getLanguageId(): int
     {
-        return $this->_languageId === false ? $this->_languageId = (int) Request::get('language', 'int', '0') : $this->_languageId;
+        return $this->_languageId === false ? ($this->_languageId = (int) Request::get('language', 'int', '0')) : $this->_languageId;
     }
 
     public function indexAction(): void
     {
-        $this->_getTemplate()->addBlock($this->_createBlock('adminhtml_onepage_list'), 'onepage_list')->setTitle(Ddm::getTranslate('cms')->translate('单页面'))->setActiveMemu('cms')->addWindowScript()->display();
+        $this->_getTemplate()
+            ->addBlock($this->_createBlock('adminhtml.onepage.listBlock'), 'onepage_list')
+            ->setTitle(Ddm::getTranslate('cms')->translate('单页面'))
+            ->setActiveMemu('cms')
+            ->addWindowScript()
+            ->display();
     }
 
     public function addAction(): void
     {
-        $this->_getTemplate()->addBlock($this->_createBlock('adminhtml_onepage_edit'), 'add_onepage')->setTitle(Ddm::getTranslate('cms')->translate('增加单页面'))->setActiveMemu('cms')->display();
+        $this->_getTemplate()
+            ->addBlock($this->_createBlock('adminhtml.onepage.edit'), 'add_onepage')
+            ->setTitle(Ddm::getTranslate('cms')->translate('增加单页面'))
+            ->setActiveMemu('cms')
+            ->display();
     }
 
     public function editAction(): void
@@ -50,8 +59,14 @@ class Index extends AbstractModel
             Request::redirect(Ddm::getLanguage()->getUrl('*/*'));
             return;
         }
+
         Ddm::register('onepage', $onepage);
-        $this->_getTemplate()->addBlock($this->_createBlock('adminhtml_onepage_edit'), 'edit_onepage')->setTitle(Ddm::getTranslate('cms')->translate('修改单页面'))->setActiveMemu('cms')->display();
+
+        $this->_getTemplate()
+            ->addBlock($this->_createBlock('adminhtml.onepage.edit'), 'edit_onepage')
+            ->setTitle(Ddm::getTranslate('cms')->translate('修改单页面'))
+            ->setActiveMemu('cms')
+            ->display();
     }
 
     public function getFieldValueAction(): void

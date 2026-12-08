@@ -2,7 +2,7 @@
 
 namespace Language\Controller\Adminhtml;
 
-use Admin\Controller\AbstractModel;
+use Admin\Controller\AbstractController;
 use Ddm;
 use Ddm\Request;
 use Language\Model\Language;
@@ -14,7 +14,7 @@ use Language\Model\Language;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Translate extends AbstractModel
+class Translate extends AbstractController
 {
 
     public function indexAction(): void
@@ -23,7 +23,7 @@ class Translate extends AbstractModel
             $language = new Language();
             $language->load($languageId);
             if ($language->getId() == $languageId) {
-                $this->_getTemplate()->addBlock($this->_createBlock('adminhtml_translate')->addData('language', $language), 'translate')->setTitle(Ddm::getTranslate('language')->translate('语言翻译'))->setActiveMemu('system')->display();
+                $this->_getTemplate()->addBlock($this->_createBlock('adminhtml.translate')->addData('language', $language), 'translate')->setTitle(Ddm::getTranslate('language')->translate('语言翻译'))->setActiveMemu('system')->display();
                 return;
             } else {
                 $this->getNotice()->addError(Ddm::getTranslate('admin')->___('您修改的%s不存在', Ddm::getTranslate('language')->translate('网站语言')));

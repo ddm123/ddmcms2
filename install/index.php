@@ -25,7 +25,7 @@ if (is_file($configFile)) {
 $steps = ['welcome', 'check', 'setting', 'setup'];
 $step = isset($_GET['step']) && in_array($_GET['step'] = strtolower($_GET['step']), $steps) ? ucfirst($_GET['step']) : 'Welcome';
 $className = 'Step\\' . $step;
-require SITE_ROOT . "/install/Step/AbstractModel.php";
+require SITE_ROOT . "/install/Step/AbstractStep.php";
 require SITE_ROOT . "/install/Step/{$step}.php";
 $install = new $className();
 $install->setSteps($steps)->run();

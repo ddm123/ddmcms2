@@ -2,6 +2,7 @@
 
 namespace Cms\Block\Adminhtml\Onepage;
 
+use Core\Model\Attribute;
 use Admin\Block\Widget\Form;
 use Cms\Model\Onepage;
 use Ddm;
@@ -46,9 +47,9 @@ class Edit extends Form
     }
 
     /**
-     * @return Onepage
+     * @return Onepage|null
      */
-    public function getOnepage(): Onepage
+    public function getOnepage(): ?Onepage
     {
         return Ddm::registry('onepage');
     }
@@ -65,11 +66,11 @@ class Edit extends Form
     }
 
     /**
-     * @param array $attribute
-     * @param Onepage $onepage
+     * @param Attribute $attribute
+     * @param Onepage|null $onepage
      * @return array
      */
-    protected function _getElementConfig(array $attribute, Onepage $onepage): array
+    protected function _getElementConfig(Attribute $attribute, ?Onepage $onepage): array
     {
         $config = ['label' => Ddm::getTranslate('cms')->translate($attribute->frontend_label), 'id' => 'onepage-' . $attribute->attribute_code, 'type' => $attribute->frontend_type, 'name' => 'onepage[' . $attribute->attribute_code . ']', 'verify' => $attribute->is_required ? 1 : null, 'value' => $onepage ? $onepage->{$attribute->attribute_code} : '', 'notice' => $attribute->note ? Ddm::getTranslate('cms')->translate($attribute->note) : null, 'style' => $attribute->frontend_type == 'text' || $attribute->frontend_type == 'textarea' ? 'width:99%;' : null];
         if ($attribute->frontend_type == 'radio') {
@@ -90,7 +91,25 @@ class Edit extends Form
             $config['align_top'] = true;
             $config['use_editor'] = true;
         } elseif ($attribute->attribute_code == 'cache_lifetime') {
-            $config['list'] = ['60' => ['value' => '60', 'label' => Ddm::getTranslate('cms')->translate('1个小时')], '720' => ['value' => '720', 'label' => Ddm::getTranslate('cms')->translate('12个小时')], '1440' => ['value' => '1440', 'label' => Ddm::getTranslate('cms')->translate('24个小时')], '0' => ['value' => '0', 'label' => Ddm::getTranslate('core')->translate('永远')]];
+            $config['list'] = [
+                '60' => [
+                    'value' => '60',
+                    'label' => Ddm::getTranslate('cms')->translate('1个小时')
+                ],
+                '720' => [
+                    'value' => '720',
+                    'label' => Ddm::getTranslate('cms')->translate('12个小时')
+                ],
+                '1440' => [
+                    'value' => '1440',
+                    'label' => Ddm::getTranslate('cms')->translate('24个小时')
+                ],
+                '0' => [
+                    'value' => '0',
+                    'label' => Ddm::getTranslate('core')->translate('永远')
+                ]
+            ];
+
             $config['edit'] = $config['filter'] = true;
             $config['notice'] = Ddm::getTranslate('cms')->translate('如果不在下拉选项中选择，请填写一个正整数，单位：分钟，不填写则不缓存');
             if (!$onepage) {

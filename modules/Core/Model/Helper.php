@@ -170,9 +170,9 @@ class Helper
      * 获取一个实体的属性模型
      * @param string $entityType
      * @param string $attributeCode
-     * @return \Core\Model\Attribute
+     * @return \Core\Model\Attribute|false
      */
-    public function getEntityAttribute(string $entityType, string $attributeCode): Attribute
+    public function getEntityAttribute(string $entityType, string $attributeCode): Attribute|false
     {
         if (!isset($this->_attributes["{$entityType}/{$attributeCode}"])) {
             $this->_attributes["{$entityType}/{$attributeCode}"] = false;

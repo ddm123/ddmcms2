@@ -192,9 +192,9 @@ final class Ddm
      * 获取全部在config.xml中定义的事件监听
      *
      * @param string $eventName
-     * @return array
+     * @return array|null
      */
-    public static function getEvents(?string $eventName = null): array
+    public static function getEvents(?string $eventName = null): ?array
     {
         if (self::$_events === null) {
             self::$_events = [];
@@ -403,9 +403,8 @@ final class Ddm
                     $install = new Core\Model\Install();
                     $install->applyInstall();
                 }
-                if (self::isInstalled()) {
-                    self::$_language->isSaveToCookie(true)->loadFromVisitor($languageId);
-                }
+
+                self::$_language->isSaveToCookie(self::isInstalled())->loadFromVisitor($languageId);
                 self::$_translate = self::getHelper('Language');
                 self::$_initialized = true;
             } catch (Exception $exception) {

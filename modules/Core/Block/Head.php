@@ -9,7 +9,7 @@ namespace Core\Block;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Head extends AbstractModel
+class Head extends AbstractBlock
 {
 
     public function init(): static

@@ -2,7 +2,8 @@
 
 namespace News\Block;
 
-use Core\Block\AbstractModel;
+use Core\Block\Frontend\Template;
+use Core\Block\AbstractBlock;
 use Ddm;
 use Ddm\Request;
 use News\Model\Category;
@@ -14,37 +15,42 @@ use News\Model\Category;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class News extends AbstractModel
+class News extends AbstractBlock
 {
 
     protected string $_categoryVarName = 'category';
 
     protected int $_categoryId = 0;
 
-    protected bool $_category = false;
+    protected Category|null|false $_category = false;
 
     public function init(): static
     {
         $description = Ddm::getTranslate('news')->translate('新闻中心');
         $keywords = Ddm::getTranslate('news')->translate('新闻中心');
-        $this->getTemplateObject()->setTitle(Ddm::getTranslate('news')->translate('新闻中心'));
-        $this->getTemplateObject()->getBreadcrumb()->addCrumb(['label' => Ddm::getTranslate('news')->translate('新闻中心'), 'link' => Ddm::getUrl('news')]);
+        $template = $this->getTemplateObject();
+
+        if (!($template instanceof Template)) {
+            throw new \RuntimeException('Template object is not instance of Core\Block\Frontend\Template');
+        }
+        $template->setTitle(Ddm::getTranslate('news')->translate('新闻中心'));
+        $template->getBreadcrumb()->addCrumb(['label' => Ddm::getTranslate('news')->translate('新闻中心'), 'link' => Ddm::getUrl('news')]);
         $this->setTemplate('news.phtml');
-        $this->addBlock($this->createBlock('news', 'news_hot'), 'hot')->addBlock($this->createBlock('news', 'news_category'), 'category')->addBlock($this->createBlock('news', 'news_list'), 'list');
+        $this->addBlock($this->createBlock('news', 'news.hot'), 'hot')->addBlock($this->createBlock('news', 'news.category'), 'category')->addBlock($this->createBlock('news', 'news.listBlock'), 'list');
         if ($this->getCategory()) {
-            $this->getTemplateObject()->addTitle($this->_category->name);
-            $this->getTemplateObject()->getBreadcrumb()->addCrumb(['label' => $this->_category->name, 'link' => $this->_category->getCategoryUrl()]);
+            $template->addTitle($this->_category->name);
+            $template->getBreadcrumb()->addCrumb(['label' => $this->_category->name, 'link' => $this->_category->getCategoryUrl()]);
             $description .= ', ' . $this->_category->name;
             $keywords .= ',' . $this->_category->name;
         }
-        $this->getTemplateObject()->addMeta('description', $description)->addMeta('keywords', $keywords);
+        $template->addMeta('description', $description)->addMeta('keywords', $keywords);
         return parent::init();
     }
 
     /**
-     * @return Category
+     * @return Category|null|false
      */
-    public function getCategory(): Category
+    public function getCategory(): Category|null|false
     {
         if ($this->_category === false) {
             $this->_category = Ddm::registry('current_category');

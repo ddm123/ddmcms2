@@ -11,7 +11,7 @@ use Ddm\Notice as DdmNotice;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Notice extends AbstractModel
+class Notice extends AbstractBlock
 {
 
     protected mixed $_notice = null;

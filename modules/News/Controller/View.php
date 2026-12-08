@@ -2,7 +2,7 @@
 
 namespace News\Controller;
 
-use Core\Controller\Frontend\AbstractModel;
+use Core\Controller\Frontend\AbstractController;
 use Ddm;
 use Ddm\Controller;
 use Ddm\Request;
@@ -15,7 +15,7 @@ use News\Model\News;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class View extends AbstractModel
+class View extends AbstractController
 {
 
     protected mixed $_currentNews = null;
@@ -25,7 +25,9 @@ class View extends AbstractModel
         $news = $this->_initNews();
         if ($news) {
             $news->getResource()->addView($news->getId());
-            $this->_getTemplate()->addBlock($this->_createBlock('view', 'news'), 'view')->display('news');
+            $this->_getTemplate()
+                ->addBlock($this->_createBlock('view', 'news'), 'view')
+                ->display('news');
         } else {
             Controller::noAction();
         }

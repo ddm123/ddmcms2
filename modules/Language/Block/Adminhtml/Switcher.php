@@ -2,7 +2,7 @@
 
 namespace Language\Block\Adminhtml;
 
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 use Ddm;
 
 /**
@@ -12,7 +12,7 @@ use Ddm;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Switcher extends AbstractModel
+class Switcher extends AbstractBlock
 {
 
     protected mixed $_url = null;

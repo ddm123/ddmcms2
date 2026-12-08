@@ -14,10 +14,10 @@ use Ddm\DataObject;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-abstract class AbstractModel extends DataObject
+abstract class AbstractBlock extends DataObject
 {
 
-    protected mixed $_cacheId = null;
+    protected string|int|null $_cacheId = null;
 
     protected array $_cacheTags = ['HTML_BLOCK'];
 
@@ -25,11 +25,11 @@ abstract class AbstractModel extends DataObject
 
     protected array $_blocks = [];
 
-    protected mixed $_parentBlock = null;
+    protected ?AbstractBlock $_parentBlock = null;
 
-    protected mixed $_moduleName = null;
+    protected ?string $_moduleName = null;
 
-    protected mixed $_templateObject = null;
+    protected ?Template $_templateObject = null;
 
     protected bool $_isFetch = true;
 
@@ -68,19 +68,19 @@ abstract class AbstractModel extends DataObject
     }
 
     /**
-     * @param \Core\Block\AbstractModel $block
+     * @param \Core\Block\AbstractBlock $block
      * @return $this
      */
-    public function setParentBlock(AbstractModel $block): static
+    public function setParentBlock(AbstractBlock $block): static
     {
         $this->_parentBlock = $block;
         return $this;
     }
 
     /**
-     * @return \Core\Block\AbstractModel
+     * @return \Core\Block\AbstractBlock
      */
-    public function getParentBlock(): AbstractModel
+    public function getParentBlock(): AbstractBlock
     {
         return $this->_parentBlock;
     }
@@ -100,10 +100,10 @@ abstract class AbstractModel extends DataObject
     }
 
     /**
-     * @param string $template
+     * @param string|null $template
      * @return $this
      */
-    public function setTemplate(string $template): static
+    public function setTemplate(?string $template): static
     {
         $template === null or $this->template = $template;
         return $this;
@@ -199,20 +199,20 @@ abstract class AbstractModel extends DataObject
      * @param string $moduleName
      * @param string $blockClass
      * @param string $templateName
-     * @return \Core\Block\AbstractModel
+     * @return \Core\Block\AbstractBlock
      */
-    public function createBlock(string $moduleName, string $blockClass, ?string $templateName = null): AbstractModel
+    public function createBlock(string $moduleName, string $blockClass, ?string $templateName = null): AbstractBlock
     {
         return $this->getTemplateObject()->createBlock($moduleName, $blockClass, $templateName);
     }
 
     /**
-     * @param \Core\Block\AbstractModel $block
+     * @param \Core\Block\AbstractBlock $block
      * @param string $name
      * @param bool $graceful
      * @return $this
      */
-    public function addBlock(AbstractModel $block, string $name, bool $graceful = false): static
+    public function addBlock(AbstractBlock $block, string $name, bool $graceful = false): static
     {
         if (isset($this->_blocks[$name])) {
             if ($graceful == false) {
@@ -226,12 +226,12 @@ abstract class AbstractModel extends DataObject
 
     /**
      * 和$this->addBlock()的区别是该方法会插入到$this->_blocks数组的前面, 而不是未尾
-     * @param \Core\Block\AbstractModel $block
+     * @param \Core\Block\AbstractBlock $block
      * @param string $name
      * @param bool $graceful
      * @return $this
      */
-    public function addBlockToFirst(AbstractModel $block, string $name, bool $graceful = false): static
+    public function addBlockToFirst(AbstractBlock $block, string $name, bool $graceful = false): static
     {
         if (isset($this->_blocks[$name])) {
             if ($graceful == false) {
@@ -257,9 +257,9 @@ abstract class AbstractModel extends DataObject
 
     /**
      * @param string $name
-     * @return \Core\Block\AbstractModel|array|false
+     * @return \Core\Block\AbstractBlock|array|false
      */
-    public function getBlock(?string $name = null): AbstractModel|array|false
+    public function getBlock(?string $name = null): AbstractBlock|array|false
     {
         return $name === null ? $this->_blocks : (isset($this->_blocks[$name]) ? $this->_blocks[$name] : false);
     }
@@ -334,7 +334,7 @@ abstract class AbstractModel extends DataObject
     {
         if ($useJavascript) {
             $quotes = '"';
-            $formKeyValue = array_map(create_function('$s', 'return ord($s);'), str_split(Ddm::getHelper('core')->getFormKey()));
+            $formKeyValue = array_map(fn(string $s): int => ord($s), str_split(Ddm::getHelper('core')->getFormKey()));
             $htmlId = Ddm::getHelper('core')->getRandomString(8);
             $attributes = ['id=' . $quotes . 'form-key-' . $htmlId . $quotes, 'name=' . $quotes . 'form_key' . $quotes, 'type=' . $quotes . 'hidden' . $quotes, 'value=' . $quotes . Ddm::getHelper('core')->getRandomString(8) . $quotes];
             $jsHash = ["Str", "get", "docu", "form", "Ele", "Char", "key", "By", ".", "-", "Id", "Code", "ment", ")", '"', "(", "=", ",", " ", "from", "value", "ing"];

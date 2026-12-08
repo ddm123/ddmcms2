@@ -2,7 +2,7 @@
 
 namespace News\Controller\Adminhtml;
 
-use Admin\Controller\AbstractModel;
+use Admin\Controller\AbstractController;
 use Admin\Model\Group;
 use Ddm;
 use Ddm\Db;
@@ -18,7 +18,7 @@ use News\Model\Category\Urlindex;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Category extends AbstractModel
+class Category extends AbstractController
 {
 
     protected bool $_languageId = false;
@@ -45,7 +45,7 @@ class Category extends AbstractModel
                 return;
             }
         }
-        $this->_getTemplate()->addBlock($this->_createBlock('adminhtml_category_edit'), 'edit_category')->setTitle(Ddm::getTranslate('news')->translate('分类'))->setActiveMemu('news')->addWindowScript()->display();
+        $this->_getTemplate()->addBlock($this->_createBlock('adminhtml.category.edit'), 'edit_category')->setTitle(Ddm::getTranslate('news')->translate('分类'))->setActiveMemu('news')->addWindowScript()->display();
     }
 
     public function addAction(): void

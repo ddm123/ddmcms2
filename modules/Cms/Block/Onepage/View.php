@@ -4,7 +4,7 @@ namespace Cms\Block\Onepage;
 
 use Cms\Model\Onepage;
 use Cms\Model\Processed\Template;
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 use Ddm;
 use Ddm\Request;
 use Ddm\StringHelper;
@@ -16,7 +16,7 @@ use Ddm\StringHelper;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class View extends AbstractModel
+class View extends AbstractBlock
 {
 
     protected mixed $_onepageData = null;
@@ -26,7 +26,11 @@ class View extends AbstractModel
     public function init(): static
     {
         if ($this->getOnepageData()) {
-            $this->getTemplateObject()->setTitle($this->_onepageData['title'])->addMeta('description', StringHelper::singleton()->escapeHtml($this->_onepageData['meta_description']))->addMeta('keywords', StringHelper::singleton()->escapeHtml($this->_onepageData['meta_keywords']));
+            $this->getTemplateObject()
+                ->setTitle($this->_onepageData['title'])
+                ->addMeta('description', StringHelper::singleton()->escapeHtml($this->_onepageData['meta_description']))
+                ->addMeta('keywords', StringHelper::singleton()->escapeHtml($this->_onepageData['meta_keywords']));
+
             if ($this->_onepageData['add_css']) {
                 foreach ($this->_onepageData['add_css'] as $file) {
                     $this->getTemplateObject()->addCss($file);

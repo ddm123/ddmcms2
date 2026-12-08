@@ -2,7 +2,7 @@
 
 namespace Config\Controller\Adminhtml;
 
-use Admin\Controller\AbstractModel;
+use Admin\Controller\AbstractController;
 use Admin\Model\Group;
 use Config\Model\Config;
 use Ddm;
@@ -16,7 +16,7 @@ use Ddm\Request;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Index extends AbstractModel
+class Index extends AbstractController
 {
 
     private bool $_languageId = false;
@@ -26,12 +26,16 @@ class Index extends AbstractModel
      */
     private function getLanguageId(): int
     {
-        return $this->_languageId === false ? $this->_languageId = Request::get('language', 'int', '0') : $this->_languageId;
+        return $this->_languageId === false ? ($this->_languageId = Request::get('language', 'int', '0')) : $this->_languageId;
     }
 
     public function indexAction(): void
     {
-        $this->_getTemplate()->addBlock($this->_createBlock('adminhtml_setting'), 'config_setting')->setTitle(Ddm::getTranslate('config')->translate('网站配置'))->setActiveMemu('system')->display();
+        $this->_getTemplate()
+            ->addBlock($this->_createBlock('adminhtml.setting'), 'config_setting')
+            ->setTitle(Ddm::getTranslate('config')->translate('网站配置'))
+            ->setActiveMemu('system')
+            ->display();
     }
 
     public function saveAction(): void
@@ -97,8 +101,8 @@ class Index extends AbstractModel
             $useDefault = array_flip($useDefault);
         }
         $data or $data = [];
-        $block = $this->_createBlock('adminhtml_setting');
-        /* @var $block \Config\Block\Adminhtml\Setting */
+        $block = $this->_createBlock('adminhtml.setting');
+        /** @var \Config\Block\Adminhtml\Setting $block */
         $settingXmlData = $block->getSettingXmlData();
         if (!isset($settingXmlData[$section])) {
             return $configs;
@@ -107,8 +111,8 @@ class Index extends AbstractModel
             if ($key == 'groups') {
                 foreach ($value as $key1 => $value1) {
                     if (is_array($value1) && isset($value1['fields'])) {
-                        foreach ($value1['fields'] as $key2 => $value2) {
-                            $configs[$section][$key1][$key2] = isset($data[$section][$key1][$key2]) && !isset($useDefault["{$section}/{$key1}/{$key2}"]) ? $data[$section][$key1][$key2] : false;
+                        foreach($value1['fields'] as $key2=>$value2){
+                            $configs[$section][$key1][$key2] = isset($data[$section][$key1][$key2]) && !isset($useDefault["$section/$key1/$key2"]) ? $data[$section][$key1][$key2] : false;
                         }
                     }
                 }

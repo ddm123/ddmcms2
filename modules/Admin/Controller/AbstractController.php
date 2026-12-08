@@ -6,15 +6,21 @@ use Admin\Block\Template;
 use Admin\Model\Admin;
 use Admin\Model\Group;
 use Admin\Model\Notice;
-use Core\Controller\AbstractModel as ControllerAbstractModel;
 use Ddm;
 use Ddm\Controller;
 use Ddm\Session;
 
-abstract class AbstractModel extends ControllerAbstractModel
+defined('IN_ADMIN') or define('IN_ADMIN', true);
+
+abstract class AbstractController extends \Core\Controller\AbstractController
 {
 
-    protected array $_allow_types = [Group::ALLOW_TYPE_READ => true, Group::ALLOW_TYPE_ADD => true, Group::ALLOW_TYPE_EDIT => true, Group::ALLOW_TYPE_DELETE => true];
+    protected array $_allow_types = [
+        Group::ALLOW_TYPE_READ => true,
+        Group::ALLOW_TYPE_ADD => true,
+        Group::ALLOW_TYPE_EDIT => true,
+        Group::ALLOW_TYPE_DELETE => true
+    ];
 
     public function __construct()
     {
@@ -116,8 +122,8 @@ abstract class AbstractModel extends ControllerAbstractModel
 
     public function loginAction(): void
     {
-        $block = $this->_createBlock('admin_login', 'admin');
-        /* @var $block \Admin\Block\Admin\Login */
+        $block = $this->_createBlock('admin.login', 'admin');
+        /** @var \Admin\Block\Admin\Login $block */
         if (Admin::loggedInAdmin()->verifyCookie() == 2) {
             $block->setLoginNotice('<span style="color:#FF0000;">' . Ddm::getTranslate('admin')->translate('您的帐号已被另一个人在其它地方登录，您被强制退出') . '</span>');
         }

@@ -71,9 +71,9 @@ class Edit extends Form
     }
 
     /**
-     * @return Category
+     * @return Category|null
      */
-    public function getCategory(): Category
+    public function getCategory(): ?Category
     {
         return Ddm::registry('category');
     }
@@ -90,13 +90,22 @@ class Edit extends Form
     }
 
     /**
-     * @param array $attribute
-     * @param Category $category
+     * @param \Core\Model\Attribute $attribute
+     * @param Category|null $category
      * @return array
      */
-    protected function _getElementConfig(array $attribute, Category $category): array
+    protected function _getElementConfig(\Core\Model\Attribute $attribute, ?Category $category): array
     {
-        $config = ['label' => Ddm::getTranslate('news')->translate($attribute->frontend_label), 'id' => 'category-' . $attribute->attribute_code, 'type' => $attribute->frontend_type, 'name' => 'category[' . $attribute->attribute_code . ']', 'verify' => $attribute->is_required ? 1 : null, 'value' => $category ? $category->{$attribute->attribute_code} : '', 'notice' => $attribute->note ? Ddm::getTranslate('news')->translate($attribute->note) : null, 'style' => $attribute->frontend_type == 'text' || $attribute->frontend_type == 'textarea' ? 'width:99%;' : null];
+        $config = [
+            'label' => Ddm::getTranslate('news')->translate($attribute->frontend_label),
+            'id' => 'category-' . $attribute->attribute_code,
+            'type' => $attribute->frontend_type,
+            'name' => 'category[' . $attribute->attribute_code . ']',
+            'verify' => $attribute->is_required ? 1 : null,
+            'value' => $category ? $category->{$attribute->attribute_code} : '',
+            'notice' => $attribute->note ? Ddm::getTranslate('news')->translate($attribute->note) : null,
+            'style' => $attribute->frontend_type == 'text' || $attribute->frontend_type == 'textarea' ? 'width:99%;' : null
+        ];
         if ($attribute->frontend_type == 'radio') {
             if ($attribute->source_model) {
                 $config['list'] = call_user_func([$attribute->source_model, 'singleton'])->getAllOptions(false, false);

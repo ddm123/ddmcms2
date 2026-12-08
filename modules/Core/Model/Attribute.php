@@ -65,7 +65,7 @@ class Attribute extends AbstractModel
         if ($backendType === 1 && $backendType === null) {
             $backendType = $this->backend_type;
         }
-        return $multiple === 1 ? $backendType == 'int' ? (int) $value : $value : $value / $multiple;
+        return $multiple===1 ? ($backendType=='int' ? (int)$value : $value) : (float)$value/$multiple;
     }
 
     /**
@@ -79,7 +79,7 @@ class Attribute extends AbstractModel
         if ($backendType === 1 && $backendType === null) {
             $backendType = $this->backend_type;
         }
-        return $multiple === 1 ? $backendType == 'int' ? (int) $value : $value : round($value * $multiple, 0);
+        return $multiple===1 ? ($backendType==='int' ? (int)$value : $value) : round((float)$value * $multiple,0);
     }
 
     /**

@@ -2,7 +2,7 @@
 
 namespace Admin\Block;
 
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 use Core\Model\DateTime;
 use Ddm;
 use Ddm\Db\Builder;
@@ -17,7 +17,7 @@ use Ddm\StringHelper;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Grid extends AbstractModel
+class Grid extends AbstractBlock
 {
 
     /** @var Builder */
@@ -27,40 +27,39 @@ class Grid extends AbstractModel
 
     protected array $_columns = [];
 
-    protected mixed $_gridUrl = null;
+    protected ?string $_gridUrl = null;
 
-    protected mixed $_gridSearchUrl = null;
+    protected ?string $_gridSearchUrl = null;
 
-    protected mixed $_resetGridSearchUrl = null;
+    protected ?string $_resetGridSearchUrl = null;
 
     protected array $_searchColumns = [];
 
-    protected mixed $_listData = null;
+    protected ?array $_listData = null;
 
-    protected bool $_filterData = false;
+    protected array|false $_filterData = false;
 
     protected array $_filterWhere = [];
 
-    protected bool $_sortData = false;
+    protected array|false $_sortData = false;
 
-    protected mixed $_disableRowCallback = null;
+    protected ?\Closure $_disableRowCallback = null;
 
     protected array $_buttons = [];
 
     protected array $_actions = [];
 
-    protected mixed $_listBlock = null;
+    protected ?\Admin\Block\List\AbstractBlock $_listBlock = null;
 
     protected string $_js = '';
 
     protected bool $_isShowTotalRecords = true;
 
-    public mixed $titleText = null;
+    public ?string $titleText = null;
 
-    public mixed $primaryKey = null;
-    //表主键的字段名
+    public ?string $primaryKey = null;//表主键的字段名
 
-    public mixed $totalRows = null;
+    public ?int $totalRows = null;
 
     public int $defaultLimit = 20;
 
@@ -96,19 +95,19 @@ class Grid extends AbstractModel
     }
 
     /**
-     * @param \Admin\Block\List\AbstractModel $block
+     * @param \Admin\Block\List\AbstractBlock $block
      * @return $this
      */
-    public function setListBlock(List\AbstractModel $block): static
+    public function setListBlock(List\AbstractBlock $block): static
     {
         $this->_listBlock = $block;
         return $this;
     }
 
     /**
-     * @return \Admin\Block\List\AbstractModel
+     * @return \Admin\Block\List\AbstractBlock
      */
-    public function getListBlock(): List\AbstractModel
+    public function getListBlock(): List\AbstractBlock
     {
         return $this->_listBlock;
     }
@@ -246,7 +245,7 @@ class Grid extends AbstractModel
      */
     public function setDisableRowCallback(callable $callback): static
     {
-        $this->_disableRowCallback = $callback;
+        $this->_disableRowCallback = $callback(...);
         return $this;
     }
 
@@ -266,7 +265,7 @@ class Grid extends AbstractModel
      */
     public function getActions(mixed $key = null): array
     {
-        return $key === null ? $this->primaryKey && $this->idName ? $this->_actions : [] : (isset($this->_actions[$key]) ? $this->_actions[$key] : null);
+        return $key===null ? (($this->primaryKey && $this->idName) ? $this->_actions : []) : (isset($this->_actions[$key]) ? $this->_actions[$key] : null);
     }
 
     /**
@@ -663,11 +662,11 @@ class Grid extends AbstractModel
                 $_dir == 'DESC' or $_dir = 'ASC';
                 $fieldName = isset($column['column']) ? $column['column'] : $column['field_name'];
                 if ($this->_listBlock) {
-                    $this->_listBlock->applySort($fieldName, $_dir);
+                    $this->_lisNULLtBlock->applySort($fieldName, $_dir);
                 } elseif (isset($column['sort_callback'])) {
                     call_user_func($column['sort_callback'], $this->_select, $fieldName, $_dir);
                 } else {
-                    $this->_select->order("{$fieldName} {$dir}");
+                    $this->_select->orderBy($fieldName, $dir);
                 }
             }
             $this->_sortData = ['column' => $columnId, 'dir' => $dir];

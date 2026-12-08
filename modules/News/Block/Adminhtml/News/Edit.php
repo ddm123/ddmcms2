@@ -2,6 +2,7 @@
 
 namespace News\Block\Adminhtml\News;
 
+use Core\Model\Attribute;
 use Admin\Block\Widget\Form;
 use Ddm;
 use Ddm\Request;
@@ -46,9 +47,9 @@ class Edit extends Form
     }
 
     /**
-     * @return News
+     * @return News|null
      */
-    public function getNews(): News
+    public function getNews(): ?News
     {
         return Ddm::registry('news');
     }
@@ -65,11 +66,11 @@ class Edit extends Form
     }
 
     /**
-     * @param array $attribute
-     * @param News $news
+     * @param Attribute $attribute
+     * @param News|null $news
      * @return array
      */
-    protected function _getElementConfig(array $attribute, News $news): array
+    protected function _getElementConfig(Attribute $attribute, ?News $news): array
     {
         $config = ['label' => Ddm::getTranslate('news')->translate($attribute->frontend_label), 'id' => 'news-' . $attribute->attribute_code, 'type' => $attribute->frontend_type, 'name' => 'news[' . $attribute->attribute_code . ']', 'verify' => $attribute->is_required ? 1 : null, 'value' => $news ? $news->{$attribute->attribute_code} : '', 'notice' => $attribute->note ? Ddm::getTranslate('news')->translate($attribute->note) : null, 'style' => $attribute->frontend_type == 'text' || $attribute->frontend_type == 'textarea' ? 'width:99%;' : null];
         if ($attribute->frontend_type == 'radio') {

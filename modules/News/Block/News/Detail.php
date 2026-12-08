@@ -2,7 +2,7 @@
 
 namespace News\Block\News;
 
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 use Ddm;
 use Ddm\Db;
 use News\Model\Category;
@@ -18,7 +18,7 @@ use News\Model\News;
 /**
  * @method \News\Block\View getParentBlock()
  */
-class Detail extends AbstractModel
+class Detail extends AbstractBlock
 {
 
     protected mixed $_prvNext = null;

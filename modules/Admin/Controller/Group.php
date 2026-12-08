@@ -15,17 +15,26 @@ use Ddm\Request;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Group extends AbstractModel
+class Group extends AbstractController
 {
 
     public function indexAction(): void
     {
-        $this->_getTemplate()->setTitle(Ddm::getTranslate('admin')->___('管理员组'))->addWindowScript()->addBlock($this->_createBlock('admin_group_list'), 'admin_grouplist')->setActiveMemu('admin')->display();
+        $this->_getTemplate()
+            ->setTitle(Ddm::getTranslate('admin')->___('管理员组'))
+            ->addWindowScript()
+            ->addBlock($this->_createBlock('admin.group.listBlock'), 'admin_grouplist')
+            ->setActiveMemu('admin')
+            ->display();
     }
 
     public function addAction(): void
     {
-        $this->_getTemplate()->setTitle(Ddm::getTranslate('admin')->___('增加管理员组'))->addBlock($this->_createBlock('admin_group_edit'), 'add_admin_group')->setActiveMemu('admin')->display();
+        $this->_getTemplate()
+            ->setTitle(Ddm::getTranslate('admin')->___('增加管理员组'))
+            ->addBlock($this->_createBlock('admin.group.edit'), 'add_admin_group')
+            ->setActiveMemu('admin')
+            ->display();
     }
 
     public function editAction(): void
@@ -37,8 +46,14 @@ class Group extends AbstractModel
             Request::redirect(Ddm::getLanguage()->getUrl('*/*'));
             return;
         }
+
         Ddm::register('current_group', $group);
-        $this->_getTemplate()->setTitle(Ddm::getTranslate('admin')->___('修改管理员组'))->addBlock($this->_createBlock('admin_group_edit'), 'edit_admin_group')->setActiveMemu('admin')->display();
+
+        $this->_getTemplate()
+            ->setTitle(Ddm::getTranslate('admin')->___('修改管理员组'))
+            ->addBlock($this->_createBlock('admin.group.edit'), 'edit_admin_group')
+            ->setActiveMemu('admin')
+            ->display();
     }
 
     public function saveFieldValueAction(): void

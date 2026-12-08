@@ -2,7 +2,7 @@
 
 namespace News\Controller\Adminhtml;
 
-use Admin\Controller\AbstractModel;
+use Admin\Controller\AbstractController;
 use Admin\Model\Group;
 use Ddm;
 use Ddm\Db;
@@ -18,27 +18,36 @@ use News\Model\News\Urlindex;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class News extends AbstractModel
+class News extends AbstractController
 {
 
-    protected bool $_languageId = false;
+    protected int|false $_languageId = false;
 
     /**
      * @return int
      */
     protected function _getLanguageId(): int
     {
-        return $this->_languageId === false ? $this->_languageId = (int) Request::get('language', 'int', '0') : $this->_languageId;
+        return $this->_languageId === false ? ($this->_languageId = (int) Request::get('language', 'int', '0')) : $this->_languageId;
     }
 
     public function indexAction(): void
     {
-        $this->_getTemplate()->addBlock($this->_createBlock('adminhtml_news_list'), 'news_list')->setTitle(Ddm::getTranslate('news')->translate('新闻'))->setActiveMemu('news')->addWindowScript()->display();
+        $this->_getTemplate()
+            ->addBlock($this->_createBlock('adminhtml.news.listBlock'), 'news_list')
+            ->setTitle(Ddm::getTranslate('news')->translate('新闻'))
+            ->setActiveMemu('news')
+            ->addWindowScript()
+            ->display();
     }
 
     public function addAction(): void
     {
-        $this->_getTemplate()->addBlock($this->_createBlock('adminhtml_news_edit'), 'add_news')->setTitle(Ddm::getTranslate('news')->translate('增加新闻'))->setActiveMemu('news')->display();
+        $this->_getTemplate()
+            ->addBlock($this->_createBlock('adminhtml.news.edit'), 'add_news')
+            ->setTitle(Ddm::getTranslate('news')->translate('增加新闻'))
+            ->setActiveMemu('news')
+            ->display();
     }
 
     public function editAction(): void
@@ -52,7 +61,7 @@ class News extends AbstractModel
             return;
         }
         Ddm::register('news', $news);
-        $this->_getTemplate()->addBlock($this->_createBlock('adminhtml_news_edit'), 'edit_news')->setTitle(Ddm::getTranslate('news')->translate('修改新闻'))->setActiveMemu('news')->display();
+        $this->_getTemplate()->addBlock($this->_createBlock('adminhtml.news.edit'), 'edit_news')->setTitle(Ddm::getTranslate('news')->translate('修改新闻'))->setActiveMemu('news')->display();
     }
 
     public function saveAction(): void

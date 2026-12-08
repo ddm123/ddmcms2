@@ -32,9 +32,9 @@ class Edit extends Form
     }
 
     /**
-     * @return Group
+     * @return Group|null
      */
-    public function getGroup(): Group
+    public function getGroup(): ?Group
     {
         return Ddm::registry('current_group');
     }
@@ -44,7 +44,7 @@ class Edit extends Form
         $allowTypeData = [['value' => 0, 'label' => Ddm::getTranslate('core')->translate('定义')], ['value' => 1, 'label' => Ddm::getTranslate('core')->translate('全部')]];
         $this->addElement('group_name', ['label' => Ddm::getTranslate('admin')->translate('组名称'), 'type' => 'text', 'name' => 'group_name', 'size' => 60, 'verify' => 1, 'value' => $this->getGroup() ? $this->getGroup()->group_name : '']);
         $this->addElement('description', ['label' => Ddm::getTranslate('admin')->translate('描述'), 'type' => 'text', 'name' => 'description', 'style' => 'width:99%;', 'maxlength' => 250, 'verify' => null, 'value' => $this->getGroup() ? $this->getGroup()->description : '']);
-        $this->addElement('allow_type', ['label' => Ddm::getTranslate('admin')->translate('权限'), 'align_top' => true, 'type' => 'select', 'name' => 'allow_type', 'change' => ['expr' => 'showAllowResources'], 'jsvarname' => 'allowType', 'data' => $allowTypeData, 'after_html' => $this->createBlock('admin', 'admin_group_allowResources')->toHtml(true)]);
+        $this->addElement('allow_type', ['label' => Ddm::getTranslate('admin')->translate('权限'), 'align_top' => true, 'type' => 'select', 'name' => 'allow_type', 'change' => ['expr' => 'showAllowResources'], 'jsvarname' => 'allowType', 'data' => $allowTypeData, 'after_html' => $this->createBlock('admin', 'admin.group.allowResources')->toHtml(true)]);
         if ($this->getGroup()) {
             $this->updateElement('allow_type', ['selected' => $this->getGroup()->getAllows() == 'all' ? $allowTypeData[1] : $allowTypeData[0]]);
         }

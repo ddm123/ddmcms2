@@ -16,17 +16,27 @@ use Ddm\Request;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Admin extends AbstractModel
+class Admin extends AbstractController
 {
 
     public function indexAction(): void
     {
-        $this->_getTemplate()->setTitle(Ddm::getTranslate('admin')->___('管理员'))->addWindowScript()->addBlock($this->_createBlock('admin_user_list'), 'admin_userlist')->setActiveMemu('admin')->display();
+        $this->_getTemplate()
+            ->setTitle(Ddm::getTranslate('admin')->___('管理员'))
+            ->addWindowScript()
+            ->addBlock($this->_createBlock('admin.user.listBlock'), 'admin_userlist')
+            ->setActiveMemu('admin')
+            ->display();
     }
 
     public function addAction(): void
     {
-        $this->_getTemplate()->setTitle(Ddm::getTranslate('admin')->___('增加管理员'))->addBlock($this->_createBlock('admin_user_edit'), 'add_admin_user')->addJs('ToolMan.js', 'core')->setActiveMemu('admin')->display();
+        $this->_getTemplate()
+            ->setTitle(Ddm::getTranslate('admin')->___('增加管理员'))
+            ->addBlock($this->_createBlock('admin.user.edit'), 'add_admin_user')
+            ->addJs('ToolMan.js', 'core')
+            ->setActiveMemu('admin')
+            ->display();
     }
 
     public function editAction(): void
@@ -40,14 +50,16 @@ class Admin extends AbstractModel
         }
         Ddm::register('current_admin', $admin);
         if ($adminId == ModelAdmin::loggedInAdmin()->getId()) {
-            $this->_getTemplate()->getBlock('header')->getBlock('notice')->getNotice()->addNotice(Ddm::getTranslate('admin')->___('注: 如果你需要更改用户名或密码, 建议到 %s 修改, 在这里更改密码你将会被强制退出登录', '<a href="' . Ddm::getUrl('admin/admin/profile') . '">' . Ddm::getTranslate('admin')->___('我的资料') . '</a>'));
+            /** @var \Core\Block\Notice $noticeBlock */
+            $noticeBlock = $this->_getTemplate()->getBlock('header')->getBlock('notice');
+            $noticeBlock->getNotice()->addNotice(Ddm::getTranslate('admin')->___('注: 如果你需要更改用户名或密码, 建议到 %s 修改, 在这里更改密码你将会被强制退出登录', '<a href="' . Ddm::getUrl('admin/admin/profile') . '">' . Ddm::getTranslate('admin')->___('我的资料') . '</a>'));
         }
-        $this->_getTemplate()->setTitle(Ddm::getTranslate('admin')->___('修改管理员'))->addBlock($this->_createBlock('admin_user_edit'), 'edit_admin_user')->addJs('ToolMan.js', 'core')->setActiveMemu('admin')->display();
+        $this->_getTemplate()->setTitle(Ddm::getTranslate('admin')->___('修改管理员'))->addBlock($this->_createBlock('admin.user.edit'), 'edit_admin_user')->addJs('ToolMan.js', 'core')->setActiveMemu('admin')->display();
     }
 
     public function profileAction(): void
     {
-        $this->_getTemplate()->setTitle(Ddm::getTranslate('admin')->___('我的资料'))->addBlock($this->_createBlock('admin_user_profile'), 'admin_user_profile')->setActiveMemu('admin')->display();
+        $this->_getTemplate()->setTitle(Ddm::getTranslate('admin')->___('我的资料'))->addBlock($this->_createBlock('admin.user.profile'), 'admin_user_profile')->setActiveMemu('admin')->display();
     }
 
     public function getFieldValueAction(): void

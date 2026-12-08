@@ -259,25 +259,25 @@ class Controller
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getModuleName(): string
+    public function getModuleName(): ?string
     {
         return $this->_moduleName;
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getControllerName(): string
+    public function getControllerName(): ?string
     {
         return $this->_controllerName;
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getActionName(): string
+    public function getActionName(): ?string
     {
         return $this->_actionName;
     }

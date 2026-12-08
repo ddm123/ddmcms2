@@ -12,7 +12,7 @@ use Ddm\Request;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Pagelink extends AbstractModel
+class Pagelink extends AbstractBlock
 {
 
     public string $pageVarName = 'p';

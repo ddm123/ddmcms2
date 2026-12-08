@@ -34,9 +34,9 @@ class Edit extends Form
     }
 
     /**
-     * @return Admin
+     * @return Admin|null
      */
-    public function getAdmin(): Admin
+    public function getAdmin(): ?Admin
     {
         return Ddm::registry('current_admin');
     }

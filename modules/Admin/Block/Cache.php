@@ -2,7 +2,8 @@
 
 namespace Admin\Block;
 
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
+use Admin\Block\Grid;
 use Ddm;
 use Ddm\Cache as DdmCache;
 
@@ -13,12 +14,12 @@ use Ddm\Cache as DdmCache;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Cache extends AbstractModel
+class Cache extends AbstractBlock
 {
 
     protected array $_items = [];
 
-    protected mixed $_grid = null;
+    protected ?Grid $_grid = null;
 
     /**
      * @return $this

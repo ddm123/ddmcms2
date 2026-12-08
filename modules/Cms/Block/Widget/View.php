@@ -4,7 +4,7 @@ namespace Cms\Block\Widget;
 
 use Cms\Model\Processed\Template;
 use Cms\Model\Widget;
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 use Ddm;
 
 /**
@@ -14,7 +14,7 @@ use Ddm;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class View extends AbstractModel
+class View extends AbstractBlock
 {
 
     protected mixed $_identifier = null;
@@ -56,7 +56,11 @@ class View extends AbstractModel
         if ($data === false) {
             $widget->loadFromIdentifier($identifier);
             if ($widget->getId()) {
-                $template = new Template($widget->content, ['this' => $this, 'widget' => $widget, 'template_object' => $this->getTemplateObject()]);
+                $template = new Template($widget->content, [
+                    'this' => $this,
+                    'widget' => $widget,
+                    'template_object' => $this->getTemplateObject()
+                ]);
                 $widget->content = $template->processed();
                 Ddm::getHelper('cms')->saveWidgetCache($widget);
             }

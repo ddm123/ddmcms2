@@ -12,12 +12,16 @@ use Ddm\Controller;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Index extends AbstractModel
+class Index extends AbstractController
 {
 
     public function indexAction(): void
     {
-        $this->_getTemplate()->addBlock($this->_createBlock('home_dashboard', 'admin', 'home/dashboard.phtml'), 'home_dashboard')->setTitle(Ddm::getTranslate('admin')->translate('首页'))->setActiveMemu('dashboard')->display();
+        $this->_getTemplate()
+            ->addBlock($this->_createBlock('home.dashboard', 'admin', 'home/dashboard.phtml'), 'home_dashboard')
+            ->setTitle(Ddm::getTranslate('admin')->translate('首页'))
+            ->setActiveMemu('dashboard')
+            ->display();
     }
 
     public function isAllowed(string $actionName): bool

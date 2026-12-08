@@ -35,7 +35,7 @@ function checkForm(form){
     var dbDriver = form.db_driver.value;
     document.getElementById('submit-button').disabled = true;
     for(var i = 0; i<len; i++){
-        if(dbDriver==='\Ddm\Db\PDO\Sqlite'){
+        if(dbDriver==='<?= str_replace('\\', '\\\\', Ddm\Db\PDO\Sqlite::class) ?>'){
             if(elms[i].name=='db_host' || elms[i].name=='db_port' || elms[i].name=='db_username' || elms[i].name=='db_password'){
                 continue;
             }
@@ -84,7 +84,7 @@ function dbDriverChanged(target){
         document.getElementById('setting-form').db_password
     ];
     var note = document.getElementById('db_note');
-    if(target.value==='\Ddm\Db\PDO\Sqlite'){
+    if(target.value==='<?= str_replace('\\', '\\\\', Ddm\Db\PDO\Sqlite::class) ?>'){
         for(var i = 0; i<inps.length; i++)inps[i].parentNode.style.display = 'none';
         if(!note){
             note = document.createElement('div');

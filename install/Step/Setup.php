@@ -9,7 +9,7 @@ use Ddm\Db;
 use Ddm\Db\Schema\Table;
 use Ddm\Request;
 
-class Setup extends AbstractModel
+class Setup extends AbstractStep
 {
 
     protected ?string $_template = 'setup.phtml';
@@ -81,7 +81,13 @@ class Setup extends AbstractModel
         if ($result['status']) {
             try {
                 /** @var \Ddm\Db\InterfaceDb $driver */
-                $driver = new $_POST['db_driver'](['host' => $_POST['db_host'], 'port' => $_POST['db_port'], 'username' => $_POST['db_username'], 'password' => $_POST['db_password'], 'dbname' => $_POST['db_name']]);
+                $driver = new $_POST['db_driver']([
+                    'host' => $_POST['db_host'],
+                    'port' => $_POST['db_port'],
+                    'username' => $_POST['db_username'],
+                    'password' => $_POST['db_password'],
+                    'dbname' => $_POST['db_name']
+                ]);
                 $driver->close();
             } catch (\Exception $e) {
                 $result['message'] = '无法连接数据库: ' . $e->getMessage();
@@ -124,7 +130,15 @@ class Setup extends AbstractModel
         if (!$admin->getId()) {
             $admin->load(1);
         }
-        $admin->addData(['admin_name' => $_POST['admin_username'], 'admin_pass' => $_POST['admin_password'], 'groups_position' => [1 => 1], 'loginnum' => 0, 'is_active' => 1, 'edit_name' => 1, 'edit_pass' => 1])->save();
+        $admin->addData([
+            'admin_name' => $_POST['admin_username'],
+            'admin_pass' => $_POST['admin_password'],
+            'groups_position' => [1 => 1],
+            'loginnum' => 0,
+            'is_active' => 1,
+            'edit_name' => 1,
+            'edit_pass' => 1
+        ])->save();
         return $this;
     }
 

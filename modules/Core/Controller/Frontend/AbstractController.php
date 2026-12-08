@@ -3,11 +3,12 @@
 namespace Core\Controller\Frontend;
 
 use Core\Block\Frontend\Template;
-use Core\Controller\AbstractModel as ControllerAbstractModel;
 use Ddm;
 use Ddm\Controller;
 
-abstract class AbstractModel extends ControllerAbstractModel
+defined('IN_ADMIN') or define('IN_ADMIN', false);
+
+abstract class AbstractController extends \Core\Controller\AbstractController
 {
 
     public function __construct()
@@ -40,8 +41,8 @@ abstract class AbstractModel extends ControllerAbstractModel
     {
         if ($onepageId = $this->_getNotFoundPageId()) {
             Ddm::addEventListener('get_onepage_data_before', [$this, '_getOnepageDataBeforeCallbakc']);
-            $block = $this->_createBlock('onepage_view', 'cms');
-            /* @var $block \Cms\Block\Onepage\View */
+            $block = $this->_createBlock('onepage.view', 'cms');
+            /** @var \Cms\Block\Onepage\View $block */
             if ($onepageData = $block->getOnepageData()) {
                 Controller::singleton()->setUrlAlias($onepageData['url_key']);
                 if ($onepageData['onepage_id'] == Ddm::getConfig()->getConfigValue('web/pages/home')) {

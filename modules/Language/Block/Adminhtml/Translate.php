@@ -2,7 +2,7 @@
 
 namespace Language\Block\Adminhtml;
 
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 use Ddm;
 use Ddm\Request;
 use Language\Model\Language;
@@ -14,7 +14,7 @@ use Language\Model\Language;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Translate extends AbstractModel
+class Translate extends AbstractBlock
 {
 
     public const PAGE_SIZE = 100;
@@ -80,7 +80,7 @@ class Translate extends AbstractModel
         unset($_data);
         if ($totalRows = count($data)) {
             $pl = $this->createBlock('core', 'pagelink');
-            /* @var $pageLink \Core\Block\Pagelink */
+            /** @var \Core\Block\Pagelink $pl */
             list($startRow, $totalPage) = $pl->parseVars(self::PAGE_SIZE, $totalRows);
             $pl->setPageVars(['id' => $this->getLanguage()->language_id, 'module' => $this->getCurrentModule(), '_current' => true]);
             $pl->setTotalPage($totalPage);

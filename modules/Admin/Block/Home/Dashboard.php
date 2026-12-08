@@ -2,7 +2,7 @@
 
 namespace Admin\Block\Home;
 
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 use Core\Model\Date\Timezone;
 use Ddm;
 use Ddm\Db;
@@ -14,7 +14,7 @@ use Ddm\Db;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Dashboard extends AbstractModel
+class Dashboard extends AbstractBlock
 {
 
     /**

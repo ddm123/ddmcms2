@@ -2,7 +2,7 @@
 
 namespace Cms\Model\Processed;
 
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 
 /**
  * 这不是一个自由软件！您只能在不用于商业目的的前提下对程序代码进行修改和使用；
@@ -203,9 +203,9 @@ class Template
 
     /**
      * @param string $matcheParams
-     * @return string
+     * @return string|null
      */
-    protected function _processedEcho(string $matcheParams): string
+    protected function _processedEcho(string $matcheParams): ?string
     {
         if ($this->_validMatcheParam($matcheParams)) {
             $matcheParams = preg_replace_callback('/\$(\w+)([^\$]*)/', [$this, '_parseTemplateVarsCallback'], $matcheParams);
@@ -217,13 +217,13 @@ class Template
 
     /**
      * @param array $p
-     * @return AbstractModel|null
+     * @return AbstractBlock|null
      */
-    protected function _initBlock(array $p): ?AbstractModel
+    protected function _initBlock(array $p): ?AbstractBlock
     {
         if (isset($this->_templateVars['template_object']) && count($block = explode('\Block\\', ltrim($p['class']['value'], '\\'), 2)) == 2) {
             unset($p['class']);
-            $block = $this->_templateVars['template_object']->createBlock($block[0], str_replace('\\', '_', $block[1]));
+            $block = $this->_templateVars['template_object']->createBlock($block[0], $block[1]);
             foreach ($p as $k => $v) {
                 if ($v['type'] == 'string') {
                     $block->{$k} = $v['value'];

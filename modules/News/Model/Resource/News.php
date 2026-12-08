@@ -3,7 +3,6 @@
 namespace News\Model\Resource;
 
 use Core\Model\AbstractModel;
-use Core\Model\Resource\AbstractModel as ResourceAbstractModel;
 use Core\Model\Resource\Entity;
 use Core\Model\Url;
 use Ddm;

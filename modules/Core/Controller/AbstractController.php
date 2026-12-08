@@ -2,14 +2,16 @@
 
 namespace Core\Controller;
 
-use Core\Block\AbstractModel as BlockAbstractModel;
+use Core\Block\AbstractBlock;
 use Core\Block\Template;
 use Ddm;
 use Ddm\Controller;
 use Ddm\Notice;
 use Ddm\Request;
 
-abstract class AbstractModel
+defined('IN_ADMIN') or define('IN_ADMIN', false);
+
+abstract class AbstractController
 {
 
     protected mixed $_notice = null;
@@ -50,9 +52,9 @@ abstract class AbstractModel
      * @param string $blockClass
      * @param string $moduleName
      * @param string $templateName
-     * @return BlockAbstractModel
+     * @return AbstractBlock
      */
-    protected function _createBlock(string $blockClass, ?string $moduleName = null, ?string $templateName = null): BlockAbstractModel
+    protected function _createBlock(string $blockClass, ?string $moduleName = null, ?string $templateName = null): AbstractBlock
     {
         return $this->_getTemplate()->createBlock($moduleName === null ? Controller::singleton()->getModuleName() : $moduleName, $blockClass, $templateName);
     }

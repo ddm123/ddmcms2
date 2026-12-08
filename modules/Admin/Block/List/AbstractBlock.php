@@ -3,7 +3,6 @@
 namespace Admin\Block\List;
 
 use Admin\Block\Grid;
-use Core\Block\AbstractModel as BlockAbstractModel;
 use Ddm;
 use Ddm\Db\Builder;
 
@@ -14,7 +13,7 @@ use Ddm\Db\Builder;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-abstract class AbstractModel extends BlockAbstractModel
+abstract class AbstractBlock extends \Core\Block\AbstractBlock
 {
 
     /** @var Grid */

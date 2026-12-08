@@ -3,7 +3,6 @@
 namespace News\Model\Resource;
 
 use Core\Model\AbstractModel;
-use Core\Model\Resource\AbstractModel as ResourceAbstractModel;
 use Core\Model\Resource\Entity;
 use Core\Model\Url;
 use Ddm;
@@ -58,7 +57,11 @@ class Category extends Entity
      */
     public function getNewsCount(): array
     {
-        return Db::table(['a' => 'news_category'])->leftJoin(['b' => 'news'], 'b.category_id', '=', 'a.category_id')->groupBy(['a.category_id'])->orderBy(null)->pluck(new Expression('COUNT(b.news_id)'), 'a.category_id');
+        return Db::table(['a' => 'news_category'])
+            ->leftJoin(['b' => 'news'], 'b.category_id', '=', 'a.category_id')
+            ->groupBy(['a.category_id'])
+            ->orderBy(null)
+            ->pluck(new Expression('COUNT(b.news_id)'), 'a.category_id');
     }
 
     /**

@@ -98,7 +98,16 @@ class Template extends BlockTemplate
     protected function _construct(): static
     {
         parent::_construct();
-        $this->addBlock($this->createBlock('admin', 'header', 'header.phtml')->addBlock($this->createBlock('admin', 'memus', 'memus.phtml'), 'memus')->addBlock($this->createBlock('core', 'notice')->setNotice(new Notice(true)), 'notice'), 'header');
+
+        /** @var \Core\Block\Notice $noticeBlock */
+        $noticeBlock = $this->createBlock('core', 'notice');
+        $noticeBlock->setNotice(new Notice(true));
+        $this->addBlock(
+            $this->createBlock('admin', 'header', 'header.phtml')
+                ->addBlock($this->createBlock('admin', 'memus', 'memus.phtml'), 'memus')
+                ->addBlock($noticeBlock, 'notice'),
+            'header'
+        );
         return $this;
     }
 }

@@ -2,7 +2,7 @@
 
 namespace Cms\Block\Adminhtml\Onepage;
 
-use Admin\Block\List\AbstractModel;
+use Admin\Block\List\AbstractBlock;
 use Cms\Model\Onepage;
 use Ddm;
 use Ddm\Request;
@@ -14,13 +14,13 @@ use Ddm\Request;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class ListBlock extends AbstractModel
+class ListBlock extends AbstractBlock
 {
 
     protected bool $_languageId = false;
 
     /** @var Onepage|null */
-    protected mixed $_onepage = null;
+    protected ?Onepage $_onepage = null;
 
     /**
      * @return $this

@@ -11,7 +11,7 @@ use Ddm\Request;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Check extends AbstractModel
+class Check extends AbstractStep
 {
 
     protected ?string $_template = 'check.phtml';

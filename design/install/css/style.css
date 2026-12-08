@@ -4,7 +4,7 @@ a:link,a:visited {color:#6b9000;text-decoration:underline;}
 a:hover {color:#6b9000;text-decoration:none;}
 .clear {width:99%;clear:both;margin:0;padding:0;float:none;height:1px;overflow:hidden;line-height:100%;}
 
-.container {width:980px;margin:0px auto;}
+.container {max-width:980px;margin:0px auto;}
 .top-line {height:6px;overflow:hidden;background-color:#78a002;border-radius:0 0 6px 6px;}
 .logo {width:99.9999%;overflow:hidden;padding:12px 0;}
 .logo .logo-left {float:left;padding-left:16px;}

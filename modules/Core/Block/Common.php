@@ -9,6 +9,6 @@ namespace Core\Block;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Common extends AbstractModel
+class Common extends AbstractBlock
 {
 }

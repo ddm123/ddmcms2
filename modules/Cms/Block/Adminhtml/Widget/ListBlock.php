@@ -2,8 +2,7 @@
 
 namespace Cms\Block\Adminhtml\Widget;
 
-use Admin\Block\List\AbstractModel;
-use Cms\Block\Adminhtml\Onepage\ListBlock as OnepageListBlock;
+use Admin\Block\List\AbstractBlock;
 use Cms\Model\Widget;
 use Ddm;
 use Ddm\Request;
@@ -15,13 +14,13 @@ use Ddm\Request;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class ListBlock extends AbstractModel
+class ListBlock extends AbstractBlock
 {
 
     protected bool $_languageId = false;
 
     /** @var Widget */
-    protected mixed $_widget = null;
+    protected ?Widget $_widget = null;
 
     /**
      * @return $this

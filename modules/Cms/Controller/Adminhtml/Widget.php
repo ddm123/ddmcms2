@@ -2,7 +2,7 @@
 
 namespace Cms\Controller\Adminhtml;
 
-use Admin\Controller\AbstractModel;
+use Admin\Controller\AbstractController;
 use Admin\Model\Group;
 use Cms\Model\Widget as ModelWidget;
 use Ddm;
@@ -16,7 +16,7 @@ use Ddm\Request;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Widget extends AbstractModel
+class Widget extends AbstractController
 {
 
     protected bool $_languageId = false;
@@ -31,12 +31,21 @@ class Widget extends AbstractModel
 
     public function indexAction(): void
     {
-        $this->_getTemplate()->addBlock($this->_createBlock('adminhtml_widget_list'), 'widget_list')->setTitle(Ddm::getTranslate('cms')->translate('自定义块'))->setActiveMemu('cms')->addWindowScript()->display();
+        $this->_getTemplate()
+            ->addBlock($this->_createBlock('adminhtml.widget.listBlock'), 'widget_list')
+            ->setTitle(Ddm::getTranslate('cms')->translate('自定义块'))
+            ->setActiveMemu('cms')
+            ->addWindowScript()
+            ->display();
     }
 
     public function addAction(): void
     {
-        $this->_getTemplate()->addBlock($this->_createBlock('adminhtml_widget_edit'), 'add_widget')->setTitle(Ddm::getTranslate('cms')->translate('增加自定义块'))->setActiveMemu('cms')->display();
+        $this->_getTemplate()
+            ->addBlock($this->_createBlock('adminhtml.widget.edit'), 'add_widget')
+            ->setTitle(Ddm::getTranslate('cms')->translate('增加自定义块'))
+            ->setActiveMemu('cms')
+            ->display();
     }
 
     public function editAction(): void
@@ -49,8 +58,14 @@ class Widget extends AbstractModel
             Request::redirect(Ddm::getLanguage()->getUrl('*/*'));
             return;
         }
+
         Ddm::register('widget', $widget);
-        $this->_getTemplate()->addBlock($this->_createBlock('adminhtml_widget_edit'), 'edit_widget')->setTitle(Ddm::getTranslate('cms')->translate('修改自定义块'))->setActiveMemu('cms')->display();
+
+        $this->_getTemplate()
+            ->addBlock($this->_createBlock('adminhtml.widget.edit'), 'edit_widget')
+            ->setTitle(Ddm::getTranslate('cms')->translate('修改自定义块'))
+            ->setActiveMemu('cms')
+            ->display();
     }
 
     public function checkIdentifierAction(): void

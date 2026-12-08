@@ -2,7 +2,7 @@
 
 namespace Admin\Block\Widget;
 
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 use Core\Block\Template;
 use Ddm;
 use Ddm\StringHelper;
@@ -14,7 +14,7 @@ use Ddm\StringHelper;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Form extends AbstractModel
+class Form extends AbstractBlock
 {
 
     protected array $_buttons = [];
@@ -90,9 +90,9 @@ class Form extends AbstractModel
 
     /**
      * @param string $id
-     * @return array
+     * @return array|null
      */
-    public function getButton(?string $id = null): array
+    public function getButton(?string $id = null): ?array
     {
         if ($id === null) {
             return $this->_buttons;
@@ -166,7 +166,9 @@ class Form extends AbstractModel
         if (empty($queryVarName)) {
             $queryVarName = 'language';
         }
-        $this->addBlock($this->createBlock('language', 'adminhtml_switch')->setQueryVarName($queryVarName), 'language_switch');
+        $block = $this->createBlock('language', 'adminhtml.switcher');/** @var \Language\Block\Adminhtml\Switcher $block */
+        $block->setQueryVarName($queryVarName);
+        $this->addBlock($block, 'language_switch');
         return $this;
     }
 

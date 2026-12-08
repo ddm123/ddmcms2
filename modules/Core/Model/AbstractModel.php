@@ -17,11 +17,11 @@ use Ddm\Db\Builder;
 abstract class AbstractModel extends DataObject
 {
 
-    /** @var \Core\Model\Resource\AbstractModel|null */
-    protected mixed $_resource = null;
+    /** @var \Core\Model\Resource\AbstractModelResource|null */
+    protected ?Resource\AbstractModelResource $_resource = null;
 
     /** @var bool|null */
-    protected mixed $_isLoaded = null;
+    protected ?bool $_isLoaded = null;
 
     /** @var bool */
     protected bool $_isDeleted = false;
@@ -75,9 +75,9 @@ abstract class AbstractModel extends DataObject
     }
 
     /**
-     * @return \Core\Model\Resource\AbstractModel
+     * @return Resource\AbstractModelResource
      */
-    public function getResource(): Resource\AbstractModel
+    public function getResource(): Resource\AbstractModelResource
     {
         if ($this->_resource === null) {
             $resourceClass = str_replace('\Model\\', '\Model\Resource\\', get_class($this));
@@ -141,7 +141,7 @@ abstract class AbstractModel extends DataObject
      */
     public function load(int $id, ?string $field = null): AbstractModel
     {
-        if ($this->_isLoaded != "{$id}-{$field}") {
+        if ($this->_isLoaded !== "{$id}-{$field}") {
             Ddm::dispatchEvent('model_load_before', ['object' => $this, 'field' => $field, 'value' => $id]);
             $this->_beforeLoad($id, $field);
             $this->getResource()->load($this, $id, $field);

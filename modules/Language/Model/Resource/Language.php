@@ -2,8 +2,7 @@
 
 namespace Language\Model\Resource;
 
-use Core\Model\AbstractModel as ModelAbstractModel;
-use Core\Model\Resource\AbstractModel;
+use Core\Model\Resource\AbstractModelResource;
 use Ddm\Db;
 use Ddm\Db\JoinClause;
 use Ddm\Request;
@@ -15,7 +14,7 @@ use Ddm\Request;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Language extends AbstractModel
+class Language extends AbstractModelResource
 {
 
     protected function _init(): static

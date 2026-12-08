@@ -2,8 +2,7 @@
 
 namespace News\Block\News;
 
-use Core\Block\AbstractModel as BlockAbstractModel;
-use Core\Block\Frontend\List\AbstractModel;
+use Core\Block\Frontend\List\AbstractBlock;
 use Ddm;
 use Ddm\Request;
 use News\Model\Category;
@@ -15,11 +14,10 @@ use News\Model\News;
  *
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
- */
-/**
+ * @property \News\Model\News $_modelObject
  * @method \News\Block\News getParentBlock()
  */
-class ListBlock extends AbstractModel
+class ListBlock extends AbstractBlock
 {
 
     private mixed $_categoryId = null;
@@ -35,7 +33,10 @@ class ListBlock extends AbstractModel
         $this->setOrderBy((int) Ddm::getConfig()->getConfigValue('news/display/orderby') == 1 ? 'main_table.update_at DESC' : 'main_table.news_id DESC');
         $this->getPageLinkBlock()->setPageVars('_use_alias', true);
         if ($q = trim(Request::get($this->getSearchVarName(), false, ''))) {
-            $this->getTemplateObject()->addTitle(Ddm::getTranslate('core')->translate('搜索') . ': ' . $q)->getBreadcrumb()->addCrumb(['label' => Ddm::getTranslate('core')->translate('搜索') . ': ' . $q]);
+            $this->getTemplateObject()
+                ->addTitle(Ddm::getTranslate('core')->translate('搜索') . ': ' . $q)
+                ->getBreadcrumb()
+                ->addCrumb(['label' => Ddm::getTranslate('core')->translate('搜索') . ': ' . $q]);
         }
         return parent::init();
     }

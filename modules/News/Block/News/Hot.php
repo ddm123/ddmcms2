@@ -2,7 +2,7 @@
 
 namespace News\Block\News;
 
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 use Ddm;
 use News\Model\Category;
 use News\Model\News;
@@ -14,7 +14,7 @@ use News\Model\News;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Hot extends AbstractModel
+class Hot extends AbstractBlock
 {
 
     private mixed $_list = null;

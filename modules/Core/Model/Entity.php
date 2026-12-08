@@ -16,7 +16,7 @@ use Ddm\Db\JoinClause;
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
 /**
- * @method \Core\Model\Resource\Entity|\Core\Model\Resource\AbstractModel getResource()
+ * @method \Core\Model\Resource\Entity|\Core\Model\Resource\AbstractModelResource getResource()
  */
 abstract class Entity extends AbstractModel
 {
@@ -27,7 +27,7 @@ abstract class Entity extends AbstractModel
 
     protected array $_attributesValue = [];
 
-    protected int $_entity = 0;
+    protected string $_entity = '';
 
     protected mixed $_entityPrimarykey = null;
 
@@ -98,7 +98,7 @@ abstract class Entity extends AbstractModel
 
     /**
      * @return Builder
-     * @throws Exception
+     * @throws \Exception
      */
     public function getAttributeSelect(): Builder
     {
@@ -277,11 +277,11 @@ abstract class Entity extends AbstractModel
     }
 
     /**
-     * @param string $attributeCode
+     * @param string|array $attributeCode
      * @param bool $cover
      * @return $this
      */
-    public function setUseDefaultAttribute(string $attributeCode, bool $cover = true): static
+    public function setUseDefaultAttribute(string|array $attributeCode, bool $cover = true): static
     {
         if (is_array($attributeCode)) {
             if ($cover) {

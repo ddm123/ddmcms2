@@ -4,7 +4,7 @@ namespace Config\Model\Resource;
 
 use Config\Model\Config as ModelConfig;
 use Core\Model\AbstractModel as ModelAbstractModel;
-use Core\Model\Resource\AbstractModel;
+use Core\Model\Resource\AbstractModelResource;
 use Ddm\Db;
 use Ddm\Db\Expression;
 use Ddm\Db\JoinClause;
@@ -16,7 +16,7 @@ use Ddm\Db\JoinClause;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Config extends AbstractModel
+class Config extends AbstractModelResource
 {
 
     protected function _init(): static

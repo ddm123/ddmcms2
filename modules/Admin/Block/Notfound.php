@@ -2,7 +2,7 @@
 
 namespace Admin\Block;
 
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 
 /**
  * 这不是一个自由软件！您只能在不用于商业目的的前提下对程序代码进行修改和使用；
@@ -11,7 +11,7 @@ use Core\Block\AbstractModel;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Notfound extends AbstractModel
+class Notfound extends AbstractBlock
 {
 
     /**

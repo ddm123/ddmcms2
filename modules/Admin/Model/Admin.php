@@ -278,15 +278,15 @@ class Admin extends AbstractModel
 
     /**
      * @param string $key
-     * @return string|array
+     * @return mixed
      */
-    public function getExtra(string|bool $key = false): string|array
+    public function getExtra(string|bool $key = false): mixed
     {
         if ($this->extra) {
             if (is_string($this->extra)) {
                 $this->extra = unserialize($this->extra) or $this->extra = [];
             }
-            return $key === false ? $this->extra : (isset($this->extra[$key]) ? $this->extra[$key] : null);
+            return $key === false ? $this->extra : ($this->extra[$key] ?? null);
         }
         return $key === false ? [] : null;
     }

@@ -2,7 +2,6 @@
 
 namespace News\Model;
 
-use Cms\Model\Observer as ModelObserver;
 use Ddm;
 use Ddm\Db;
 
@@ -16,17 +15,17 @@ use Ddm\Db;
 class Observer
 {
 
-    protected static mixed $_instance = null;
+    protected static ?Observer $_instance = null;
 
-    protected mixed $_newsDataValueTables = null;
+    protected ?array $_newsDataValueTables = null;
 
     /**
      * 使用单例模式
-     * @return \News\Model\News
+     * @return Observer
      */
-    public static function singleton(): News
+    public static function singleton(): Observer
     {
-        return self::$_instance === null ? self::$_instance = new self() : self::$_instance;
+        return self::$_instance === null ? (self::$_instance = new self()) : self::$_instance;
     }
 
     /**

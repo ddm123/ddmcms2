@@ -2,7 +2,7 @@
 
 namespace News\Controller;
 
-use Core\Controller\Frontend\AbstractModel;
+use Core\Controller\Frontend\AbstractController;
 use Ddm;
 use Ddm\Controller;
 use Ddm\Request;
@@ -15,7 +15,7 @@ use News\Model\Category as ModelCategory;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Category extends AbstractModel
+class Category extends AbstractController
 {
 
     protected mixed $_currentCategory = null;
@@ -28,7 +28,9 @@ class Category extends AbstractModel
     public function viewAction(): void
     {
         if ($this->_initCategory()) {
-            $this->_getTemplate()->addBlock($this->_createBlock('news', 'news'), 'news')->display('news');
+            $this->_getTemplate()
+                ->addBlock($this->_createBlock('news', 'news'), 'news')
+                ->display('news');
         } else {
             Controller::noAction();
         }

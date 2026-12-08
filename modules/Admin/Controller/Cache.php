@@ -13,12 +13,16 @@ use Ddm\Request;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Cache extends AbstractModel
+class Cache extends AbstractController
 {
 
     public function indexAction(): void
     {
-        $this->_getTemplate()->addBlock($this->_createBlock('cache', 'admin'), 'cache')->setTitle(Ddm::getTranslate('admin')->translate('缓存管理'))->setActiveMemu('system')->display();
+        $this->_getTemplate()
+            ->addBlock($this->_createBlock('cache', 'admin'), 'cache')
+            ->setTitle(Ddm::getTranslate('admin')->translate('缓存管理'))
+            ->setActiveMemu('system')
+            ->display();
     }
 
     public function deleteAction(): void

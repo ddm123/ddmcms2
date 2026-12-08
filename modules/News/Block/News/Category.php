@@ -2,7 +2,7 @@
 
 namespace News\Block\News;
 
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 use Ddm;
 use News\Model\Category as ModelCategory;
 
@@ -16,7 +16,7 @@ use News\Model\Category as ModelCategory;
 /**
  * @method \News\Block\News getParentBlock()
  */
-class Category extends AbstractModel
+class Category extends AbstractBlock
 {
 
     protected mixed $_categories = null;
@@ -42,7 +42,12 @@ class Category extends AbstractModel
     {
         if ($this->_categories === null) {
             $category = new ModelCategory();
-            $this->_categories = $category->setLanguageId(Ddm::getLanguage()->language_id)->addAttributeToSelect('name')->addAttributeToSelect('url_key')->getSelect()->orderBy('main_table.position', 'ASC')->get();
+            $this->_categories = $category->setLanguageId(Ddm::getLanguage()->language_id)
+                ->addAttributeToSelect('name')
+                ->addAttributeToSelect('url_key')
+                ->getSelect()
+                ->orderBy('main_table.position', 'ASC')
+                ->get();
         }
         return $this->_categories;
     }

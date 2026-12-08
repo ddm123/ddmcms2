@@ -4,7 +4,7 @@ namespace Admin\Block\Admin\Group;
 
 use Admin\Block\Memus;
 use Admin\Model\Group;
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 use Ddm;
 
 /**
@@ -14,7 +14,7 @@ use Ddm;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class AllowResources extends AbstractModel
+class AllowResources extends AbstractBlock
 {
 
     private mixed $_memusBlock = null;
@@ -30,9 +30,9 @@ class AllowResources extends AbstractModel
     }
 
     /**
-     * @return Group
+     * @return Group|null
      */
-    public function getGroup(): Group
+    public function getGroup(): ?Group
     {
         return Ddm::registry('current_group');
     }

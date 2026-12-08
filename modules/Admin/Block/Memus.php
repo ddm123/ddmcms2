@@ -4,7 +4,7 @@ namespace Admin\Block;
 
 use Admin\Model\Admin;
 use Admin\Model\Group;
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 use Ddm;
 use Ddm\Cache;
 use Ddm\Controller;
@@ -16,7 +16,7 @@ use Ddm\Controller;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Memus extends AbstractModel
+class Memus extends AbstractBlock
 {
 
     public const CACHE_KEY_PRE = 'administrator_memus_';

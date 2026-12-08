@@ -34,14 +34,14 @@ class Timezone
 
     /**
      * @param string $timezone
-     * @return array|string
+     * @return array|string|null
      */
-    public function getTimezones(?string $timezone = null): array|string
+    public function getTimezones(?string $timezone = null): array|string|null
     {
         if ($timezone === null) {
             return $this->_timezones;
         }
-        return isset($this->_timezones[$timezone]) ? $this->_timezones[$timezone] : null;
+        return $this->_timezones[$timezone] ?? null;
     }
 
     /**

@@ -68,9 +68,9 @@ class Group extends AbstractModel
     }
 
     /**
-     * @return array
+     * @return array|string
      */
-    public function getAllows(): array
+    public function getAllows(): array|string
     {
         if ($this->_allows === null) {
             $this->_allows = $this->getId() ? $this->getResource()->getAllowsFromGroupId($this->getId()) : [];
@@ -89,10 +89,10 @@ class Group extends AbstractModel
     }
 
     /**
-     * @param array $resources
+     * @param array|string $resources
      * @return $this
      */
-    public function saveResources(array $resources): static
+    public function saveResources(array|string $resources): static
     {
         $this->getResource()->saveResources($this, $resources);
         return $this;

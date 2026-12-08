@@ -2,7 +2,7 @@
 
 namespace Core\Model\Resource;
 
-use Core\Model\AbstractModel as ModelAbstractModel;
+use Core\Model\AbstractModel;
 use Ddm\Db;
 use Ddm\Db\Builder;
 
@@ -13,7 +13,7 @@ use Ddm\Db\Builder;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-abstract class AbstractModel
+abstract class AbstractModelResource
 {
 
     private mixed $_mainTableName = null;
@@ -61,10 +61,10 @@ abstract class AbstractModel
     }
 
     /**
-     * @param ModelAbstractModel $object
+     * @param AbstractModel $object
      * @return array
      */
-    protected function _getSaveData(ModelAbstractModel $object): array
+    protected function _getSaveData(AbstractModel $object): array
     {
         $dataValue = [];
         foreach ($this->getFields($this->_mainTableName) as $field) {
@@ -89,37 +89,37 @@ abstract class AbstractModel
     }
 
     /**
-     * @param ModelAbstractModel $object
+     * @param AbstractModel $object
      * @return $this
      */
-    protected function _beforeSave(ModelAbstractModel $object): static
+    protected function _beforeSave(AbstractModel $object): static
     {
         return $this;
     }
 
     /**
-     * @param ModelAbstractModel $object
+     * @param AbstractModel $object
      * @return $this
      */
-    protected function _afterSave(ModelAbstractModel $object): static
+    protected function _afterSave(AbstractModel $object): static
     {
         return $this;
     }
 
     /**
-     * @param ModelAbstractModel $object
+     * @param AbstractModel $object
      * @return $this
      */
-    protected function _beforeDelete(ModelAbstractModel $object): static
+    protected function _beforeDelete(AbstractModel $object): static
     {
         return $this;
     }
 
     /**
-     * @param ModelAbstractModel $object
+     * @param AbstractModel $object
      * @return $this
      */
-    protected function _afterDelete(ModelAbstractModel $object): static
+    protected function _afterDelete(AbstractModel $object): static
     {
         return $this;
     }
@@ -155,7 +155,7 @@ abstract class AbstractModel
      * @param string $table
      * @return string[]
      */
-    public function getFields(string $table): string
+    public function getFields(string $table): array
     {
         if ($table == '') {
             throw new \InvalidArgumentException('$table parameter is empty');
@@ -167,30 +167,30 @@ abstract class AbstractModel
     }
 
     /**
-     * @param ModelAbstractModel $modelObject
+     * @param AbstractModel $modelObject
      * @return $this
      */
-    public function setModelObject(ModelAbstractModel $modelObject): static
+    public function setModelObject(AbstractModel $modelObject): static
     {
         $this->_modelObject = $modelObject;
         return $this;
     }
 
     /**
-     * @return ModelAbstractModel
+     * @return AbstractModel
      */
-    public function getModelObject(): ModelAbstractModel
+    public function getModelObject(): AbstractModel
     {
         return $this->_modelObject;
     }
 
     /**
-     * @param ModelAbstractModel $object
+     * @param AbstractModel $object
      * @param mixed $value
      * @param string $field
-     * @return \Core\Model\Resource\AbstractModel
+     * @return $this
      */
-    public function load(ModelAbstractModel $object, mixed $value, ?string $field = null): AbstractModel
+    public function load(AbstractModel $object, mixed $value, ?string $field = null): static
     {
         if ($field === null) {
             $field = "main_table.{$this->_primarykey}";
@@ -214,7 +214,7 @@ abstract class AbstractModel
     /**
      * @return $this
      */
-    public function save(ModelAbstractModel $object): static
+    public function save(AbstractModel $object): static
     {
         Db::lockWriteConn();
         $this->_beforeSave($object);
@@ -234,12 +234,12 @@ abstract class AbstractModel
     }
 
     /**
-     * @param ModelAbstractModel $object
+     * @param AbstractModel $object
      * @param mixed $value
      * @param string $field
      * @return $this
      */
-    public function delete(ModelAbstractModel $object, mixed $value, ?string $field = null): static
+    public function delete(AbstractModel $object, mixed $value, ?string $field = null): static
     {
         if ($field === null) {
             $field = $this->_primarykey;

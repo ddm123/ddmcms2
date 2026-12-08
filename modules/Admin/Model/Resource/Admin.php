@@ -3,8 +3,8 @@
 namespace Admin\Model\Resource;
 
 use Admin\Model\Admin as ModelAdmin;
-use Core\Model\AbstractModel as ModelAbstractModel;
-use Core\Model\Resource\AbstractModel;
+use Core\Model\AbstractModel;
+use Core\Model\Resource\AbstractModelResource;
 use Ddm\Db;
 
 /**
@@ -14,7 +14,7 @@ use Ddm\Db;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Admin extends AbstractModel
+class Admin extends AbstractModelResource
 {
 
     protected function _init(): static
@@ -54,10 +54,10 @@ class Admin extends AbstractModel
     }
 
     /**
-     * @param ModelAbstractModel $object
+     * @param AbstractModel $object
      * @return array
      */
-    protected function _getSaveData(ModelAbstractModel $object): array
+    protected function _getSaveData(AbstractModel $object): array
     {
         $dataValue = parent::_getSaveData($object);
         if (isset($dataValue['extra']) && is_array($dataValue['extra'])) {

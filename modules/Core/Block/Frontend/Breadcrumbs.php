@@ -2,7 +2,7 @@
 
 namespace Core\Block\Frontend;
 
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 use Ddm\StringHelper;
 
 /**
@@ -12,7 +12,7 @@ use Ddm\StringHelper;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Breadcrumbs extends AbstractModel
+class Breadcrumbs extends AbstractBlock
 {
 
     protected array $_crumbs = [];
@@ -52,7 +52,9 @@ class Breadcrumbs extends AbstractModel
         $html = '';
         foreach ($this->getCrumbs() as $crumbInfo) {
             $html == '' or $html .= $delimiter;
-            $html .= empty($crumbInfo['link']) ? StringHelper::singleton()->escapeHtml($crumbInfo['label']) : '<a href="' . $crumbInfo['link'] . '">' . StringHelper::singleton()->escapeHtml($crumbInfo['label']) . '</a>';
+            $html .= empty($crumbInfo['link'])
+                ? StringHelper::singleton()->escapeHtml($crumbInfo['label'])
+                : '<a href="' . $crumbInfo['link'] . '">' . StringHelper::singleton()->escapeHtml($crumbInfo['label']) . '</a>';
         }
         return $html;
     }

@@ -2,7 +2,7 @@
 
 namespace News\Block\Adminhtml\News;
 
-use Admin\Block\List\AbstractModel;
+use Admin\Block\List\AbstractBlock;
 use Ddm;
 use Ddm\Db\Expression;
 use Ddm\Db\JoinClause;
@@ -17,7 +17,7 @@ use News\Model\News;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class ListBlock extends AbstractModel
+class ListBlock extends AbstractBlock
 {
 
     protected bool $_languageId = false;

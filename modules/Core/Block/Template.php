@@ -84,13 +84,16 @@ class Template
      * @param string $moduleName
      * @param string $blockClass
      * @param string $templateName
-     * @return \Core\Block\AbstractModel
+     * @return \Core\Block\AbstractBlock
      */
-    public function createBlock(string $moduleName, string $blockClass, ?string $templateName = null): AbstractModel
+    public function createBlock(string $moduleName, string $blockClass, ?string $templateName = null): AbstractBlock
     {
-        $blockClassName = '\\' . ucfirst($moduleName) . '\Block\\' . str_replace(' ', '\\', ucwords(str_replace('_', ' ', $blockClass)));
+        $blockClassName = '\\' . ucfirst($moduleName) . '\Block\\' . str_replace(' ', '\\', ucwords(str_replace('.', ' ', $blockClass)));
+        /** @var \Core\Block\AbstractBlock $block */
         $block = new $blockClassName();
-        $block->setTemplateObject($this)->setModuleName($moduleName)->init();
+        $block->setTemplateObject($this);
+        $block->setModuleName($moduleName);
+        $block->init();
         $block->setTemplate($templateName);
         return $block;
     }
@@ -223,12 +226,12 @@ class Template
     }
 
     /**
-     * @param \Core\Block\AbstractModel $block
+     * @param \Core\Block\AbstractBlock $block
      * @param string $name
      * @param bool $graceful 如果已存在相同名称的块, 是否抛出异常
      * @return $this
      */
-    public function addBlock(AbstractModel $block, string $name, bool $graceful = false): static
+    public function addBlock(AbstractBlock $block, string $name, bool $graceful = false): static
     {
         if ($this->_blocksLock == false) {
             if (isset($this->_blocks[$name])) {
@@ -244,12 +247,12 @@ class Template
 
     /**
      * 和$this->addBlock()的区别是该方法会插入到$this->_blocks数组的前面, 而不是未尾
-     * @param \Core\Block\AbstractModel $block
+     * @param \Core\Block\AbstractBlock $block
      * @param string $name
      * @param bool $graceful 如果已存在相同名称的块, 是否抛出异常
      * @return $this
      */
-    public function addBlockToFirst(AbstractModel $block, string $name, bool $graceful = false): static
+    public function addBlockToFirst(AbstractBlock $block, string $name, bool $graceful = false): static
     {
         if ($this->_blocksLock == false) {
             if (isset($this->_blocks[$name])) {
@@ -265,9 +268,9 @@ class Template
 
     /**
      * @param string $name
-     * @return \Core\Block\AbstractModel|array|false
+     * @return \Core\Block\AbstractBlock|array|false
      */
-    public function getBlock(?string $name = null): AbstractModel|array|false
+    public function getBlock(?string $name = null): AbstractBlock|array|false
     {
         return $name === null ? $this->_blocks : (isset($this->_blocks[$name]) ? $this->_blocks[$name] : false);
     }
@@ -294,9 +297,9 @@ class Template
     /**
      * 和setTitle()方法的区别是不断的拼接
      * @param string $string
-     * @return \Core\Block\Template
+     * @return $this
      */
-    public function addTitle(string $string): Template
+    public function addTitle(string $string): static
     {
         $this->title = "{$string} - {$this->title}";
         return $this;
@@ -307,9 +310,9 @@ class Template
      * @param string $content
      * @param string $metaName
      * @param bool $isReplace 是否替换原来的
-     * @return \Core\Block\Template
+     * @return $this
      */
-    public function addMeta(string $nameValue, string $content, string $metaName = 'name', bool $isReplace = true): Template
+    public function addMeta(string $nameValue, string $content, string $metaName = 'name', bool $isReplace = true): static
     {
         if (!isset($this->_meta["{$metaName}={$nameValue}"]) || $isReplace) {
             $this->_meta["{$metaName}={$nameValue}"] = '<meta ' . $metaName . '="' . $nameValue . '" content="' . StringHelper::singleton()->escapeHtml($content) . '" />';
@@ -320,9 +323,9 @@ class Template
     /**
      * @param string $file
      * @param string $moduleName
-     * @return \Core\Block\Template
+     * @return $this
      */
-    public function addJs(string $file, ?string $moduleName = null): Template
+    public function addJs(string $file, ?string $moduleName = null): static
     {
         isset($this->_js["{$file}:{$moduleName}"]) or $this->_js["{$file}:{$moduleName}"] = strpos($file, 'http') === 0 ? $file : self::getTemplateFile($file, 'js', $moduleName, $this);
         return $this;
@@ -331,9 +334,9 @@ class Template
     /**
      * @param string $file
      * @param string $moduleName
-     * @return \Core\Block\Template
+     * @return $this
      */
-    public function addCss(string $file, ?string $moduleName = null): Template
+    public function addCss(string $file, ?string $moduleName = null): static
     {
         isset($this->_css["{$file}:{$moduleName}"]) or $this->_css["{$file}:{$moduleName}"] = strpos($file, 'http') === 0 ? $file : self::getTemplateFile($file, 'css', $moduleName, $this);
         return $this;
@@ -478,7 +481,7 @@ class Template
     public function getWidget(string $identifier): Widget
     {
         if (!isset($this->_widgets[$identifier])) {
-            $this->_widgets[$identifier] = $this->createBlock('cms', 'widget_view')->setTemplateObject($this)->init()->getWidget($identifier);
+            $this->_widgets[$identifier] = $this->createBlock('cms', 'widget.view')->setTemplateObject($this)->init()->getWidget($identifier);
         }
         return $this->_widgets[$identifier];
     }

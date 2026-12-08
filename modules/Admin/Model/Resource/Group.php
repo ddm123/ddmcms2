@@ -4,7 +4,7 @@ namespace Admin\Model\Resource;
 
 use Admin\Model\Group as ModelGroup;
 use Core\Model\AbstractModel as ModelAbstractModel;
-use Core\Model\Resource\AbstractModel;
+use Core\Model\Resource\AbstractModelResource;
 use Ddm;
 use Ddm\Db;
 
@@ -15,7 +15,7 @@ use Ddm\Db;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Group extends AbstractModel
+class Group extends AbstractModelResource
 {
 
     protected function _init(): static
@@ -87,17 +87,17 @@ class Group extends AbstractModel
 
     /**
      * @param ModelGroup $object
-     * @param array $resources
+     * @param array|string $resources
      * @return $this
      */
-    public function saveResources(ModelGroup $object, array $resources): static
+    public function saveResources(ModelGroup $object, array|string $resources): static
     {
         if ($groupId = $object->getId()) {
             if ($resources == 'all') {
                 Db::table('admin_allow_value')->where('group_id', '=', $groupId)->delete();
                 Db::table('admin_allow')->where('group_id', '=', $groupId)->where('path', '!=', 'all')->delete();
                 Db::getWriteConn()->insert(Db::getTable('admin_allow'), ['group_id' => $groupId, 'path' => 'all'], false, ['path' => 'all']);
-            } elseif (is_array($resources)) {
+            } else if (is_array($resources)) {
                 Db::table('admin_allow')->where('group_id', '=', $groupId)->where('path', '=', 'all')->delete();
                 foreach ($resources as $path => $allowValue) {
                     if (is_array($allowValue) && preg_match('/^\w[\w\/]*\w$/', $path)) {

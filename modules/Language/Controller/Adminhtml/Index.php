@@ -2,7 +2,7 @@
 
 namespace Language\Controller\Adminhtml;
 
-use Admin\Controller\AbstractModel;
+use Admin\Controller\AbstractController;
 use Admin\Model\Group;
 use Ddm;
 use Ddm\Db;
@@ -16,17 +16,26 @@ use Language\Model\Language;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Index extends AbstractModel
+class Index extends AbstractController
 {
 
     public function indexAction(): void
     {
-        $this->_getTemplate()->addBlock($this->_createBlock('adminhtml_list'), 'language_list')->setTitle(Ddm::getTranslate('language')->translate('网站语言'))->setActiveMemu('system')->addWindowScript()->display();
+        $this->_getTemplate()
+            ->addBlock($this->_createBlock('adminhtml.listBlock'), 'language_list')
+            ->setTitle(Ddm::getTranslate('language')->translate('网站语言'))
+            ->setActiveMemu('system')
+            ->addWindowScript()
+            ->display();
     }
 
     public function addAction(): void
     {
-        $this->_getTemplate()->addBlock($this->_createBlock('adminhtml_edit'), 'add_language')->setTitle(Ddm::getTranslate('language')->translate('增加网站语言'))->setActiveMemu('system')->display();
+        $this->_getTemplate()
+        ->addBlock($this->_createBlock('adminhtml.edit'), 'add_language')
+        ->setTitle(Ddm::getTranslate('language')->translate('增加网站语言'))
+        ->setActiveMemu('system')
+        ->display();
     }
 
     public function editAction(): void
@@ -38,8 +47,14 @@ class Index extends AbstractModel
             Request::redirect(Ddm::getLanguage()->getUrl('*/*'));
             return;
         }
+
         Ddm::register('language', $language);
-        $this->_getTemplate()->addBlock($this->_createBlock('adminhtml_edit'), 'edit_language')->setTitle(Ddm::getTranslate('language')->translate('修改网站语言'))->setActiveMemu('system')->display();
+
+        $this->_getTemplate()
+            ->addBlock($this->_createBlock('adminhtml.edit'), 'edit_language')
+            ->setTitle(Ddm::getTranslate('language')->translate('修改网站语言'))
+            ->setActiveMemu('system')
+            ->display();
     }
 
     public function checkCodeAction(): void

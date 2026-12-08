@@ -2,7 +2,7 @@
 
 namespace Cms\Controller;
 
-use Core\Controller\Frontend\AbstractModel;
+use Core\Controller\Frontend\AbstractController;
 use Ddm;
 use Ddm\Controller;
 use Ddm\Request;
@@ -14,7 +14,7 @@ use Ddm\Request;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Index extends AbstractModel
+class Index extends AbstractController
 {
 
     public function indexAction(): void
@@ -25,8 +25,7 @@ class Index extends AbstractModel
 
     public function viewAction(): void
     {
-        $block = $this->_createBlock('onepage_view', 'cms');
-        /* @var $block \Cms\Block\Onepage\View */
+        $block = $this->_createBlock('onepage.view', 'cms');/** @var \Cms\Block\Onepage\View $block */
         $block->setTemplateObject($this->_getTemplate());
         if ($onepageData = $block->getOnepageData()) {
             Controller::singleton()->setUrlAlias($onepageData['url_key']);

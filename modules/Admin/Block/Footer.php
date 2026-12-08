@@ -2,7 +2,7 @@
 
 namespace Admin\Block;
 
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 use Core\Model\Date\Timezone;
 use Ddm;
 
@@ -13,7 +13,7 @@ use Ddm;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Footer extends AbstractModel
+class Footer extends AbstractBlock
 {
 
     public function getRunTime(): mixed

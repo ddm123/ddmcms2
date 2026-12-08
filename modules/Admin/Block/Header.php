@@ -2,7 +2,7 @@
 
 namespace Admin\Block;
 
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 use Ddm;
 
 /**
@@ -12,7 +12,7 @@ use Ddm;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Header extends AbstractModel
+class Header extends AbstractBlock
 {
 
     public function getLogOutUrl(): mixed

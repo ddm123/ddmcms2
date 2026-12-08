@@ -2,7 +2,7 @@
 
 namespace Config\Block\Adminhtml;
 
-use Core\Block\AbstractModel;
+use Core\Block\AbstractBlock;
 use Ddm;
 use Ddm\Cache;
 use Ddm\Request;
@@ -14,16 +14,16 @@ use Ddm\Request;
  * @author ddm
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
-class Setting extends AbstractModel
+class Setting extends AbstractBlock
 {
 
     protected string $_settingXmlCacheKey = 'setting_xml_data';
 
-    protected mixed $_settingXmlData = null;
+    protected ?array $_settingXmlData = null;
 
-    protected bool $_section = false;
+    protected string|false $_section = false;
 
-    protected bool $_languageId = false;
+    protected int|false $_languageId = false;
 
     /**
      * @return $this
@@ -92,7 +92,7 @@ class Setting extends AbstractModel
         $this->getSettingXmlData();
         $this->getSection();
         isset($this->_settingXmlData[$this->_section]) or $this->_section = key($this->_settingXmlData);
-        return $this->_settingXmlData[$this->_section];
+        return $this->_settingXmlData[$this->_section] ?? [];
     }
 
     /**
@@ -117,12 +117,13 @@ class Setting extends AbstractModel
     {
         parent::_beforeToHtml();
         $configs = Ddm::getConfig()->getResource()->getConfigsFromLanguageId($this->getLanguageId());
-        $this->addBlock($this->createBlock('language', 'adminhtml_switch')->setQueryVarName('language'), 'language_switch');
+        $block = $this->createBlock('language', 'adminhtml.switcher');/** @var \Language\Block\Adminhtml\Switcher $block */
+        $this->addBlock($block->setQueryVarName('language'), 'language_switch');
         foreach ($this->getSettingFormData() as $key => $value) {
             if ($key == 'groups') {
                 foreach ($value as $key1 => $value1) {
                     if (is_array($value1) && isset($value1['fields'])) {
-                        $this->addBlock($this->createBlock('Config', 'adminhtml_field')->addData(['section' => $this->_section, 'group' => $key1, 'fields' => $value1['fields'], 'configs' => $configs, 'groups_data' => $value, 'setting' => $this]), $key1);
+                        $this->addBlock($this->createBlock('Config', 'adminhtml.field')->addData(['section' => $this->_section, 'group' => $key1, 'fields' => $value1['fields'], 'configs' => $configs, 'groups_data' => $value, 'setting' => $this]), $key1);
                     }
                 }
             }
