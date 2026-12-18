@@ -142,11 +142,11 @@ class Language extends AbstractModel
     }
 
     /**
-     * @param int $id
+     * @param int|string $id
      * @param string|null $field
      * @return \Language\Model\Language
      */
-    public function load(int $id, ?string $field = null): Language
+    public function load(int|string $id, ?string $field = null): Language
     {
         return !$id && ($field === null || $field == $this->getResource()->getPrimarykey()) ? $this->loadFromId(0) : parent::load($id, $field);
     }

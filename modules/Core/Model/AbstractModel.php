@@ -135,11 +135,11 @@ abstract class AbstractModel extends DataObject
     }
 
     /**
-     * @param int $id
+     * @param int|string $id
      * @param string|null $field
      * @return \Core\Model\AbstractModel
      */
-    public function load(int $id, ?string $field = null): AbstractModel
+    public function load(int|string $id, ?string $field = null): AbstractModel
     {
         if ($this->_isLoaded !== "{$id}-{$field}") {
             Ddm::dispatchEvent('model_load_before', ['object' => $this, 'field' => $field, 'value' => $id]);

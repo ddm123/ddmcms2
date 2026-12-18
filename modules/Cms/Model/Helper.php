@@ -26,9 +26,9 @@ class Helper
 
     /**
      * @param \Cms\Model\Onepage $onepage
-     * @return Cache|bool
+     * @return bool
      */
-    public function saveOnepageCache(Onepage $onepage): Cache|bool
+    public function saveOnepageCache(Onepage $onepage): bool
     {
         if ($onepage->getId() && is_numeric($onepage->cache_lifetime) && $onepage->cache_lifetime >= 0) {
             $data = $onepage->getData();
@@ -51,18 +51,18 @@ class Helper
 
     /**
      * @param int $onepageId
-     * @return string
+     * @return mixed
      */
-    public function getOnepageCache(int $onepageId): string
+    public function getOnepageCache(int $onepageId): mixed
     {
         return Cache::load(self::ONEPAGE_CACHEKEY_PREFIX . $onepageId . '_' . Ddm::getLanguage()->language_id);
     }
 
     /**
      * @param \Cms\Model\Widget $widget
-     * @return Cache|bool
+     * @return bool
      */
-    public function saveWidgetCache(Widget $widget): Cache|bool
+    public function saveWidgetCache(Widget $widget): bool
     {
         if ($widget->identifier && is_numeric($widget->cache_lifetime) && $widget->cache_lifetime >= 0) {
             $data = $widget->getData();
@@ -85,9 +85,9 @@ class Helper
 
     /**
      * @param string $identifier
-     * @return string
+     * @return mixed
      */
-    public function getWidgetCache(string $identifier): string
+    public function getWidgetCache(string $identifier): mixed
     {
         return Cache::load(self::WIDGET_CACHEKEY_PREFIX . $identifier . '_' . Ddm::getLanguage()->language_id);
     }

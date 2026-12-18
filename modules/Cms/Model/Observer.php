@@ -62,21 +62,22 @@ class Observer
      */
     public function matchesCmsPage(array $params): static
     {
-        if ($params['controller']->runModule()) {
-            return $this;
-        }
+        if($params['controller']->runModule())return $this;
+
         $urlKey = $params['controller']->getUriPath();
-        $onepageId = intval($urlKey == '' ? Ddm::getConfig()->getConfigValue('web/pages/home') : Ddm::getHelper('cms')->getOnepageIdFromUrlKey($urlKey)) or defined('IN_ADMIN') and IN_ADMIN or $onepageId = intval(Ddm::getConfig()->getConfigValue('web/pages/not_found'));
-        if ($onepageId) {
-            if ($onepageId == (int) Ddm::getConfig()->getConfigValue('web/pages/not_found')) {
-                Controller::outputNoActionHeader();
-            }
-            if ($onepageId == Ddm::getConfig()->getConfigValue('web/pages/home')) {
-                Controller::singleton()->setHomePage(true);
-            }
-            $params['controller']->setModuleName('Cms')->setControllerName('index')->setActionName('view');
+        $onepageId = intval($urlKey=='' ? Ddm::getConfig()->getConfigValue('web/pages/home') : Ddm::getHelper('cms')->getOnepageIdFromUrlKey($urlKey))
+            or (defined('IN_ADMIN') and IN_ADMIN)
+            or $onepageId = intval(Ddm::getConfig()->getConfigValue('web/pages/not_found'));
+        if($onepageId){
+            if($onepageId==(int)Ddm::getConfig()->getConfigValue('web/pages/not_found'))Controller::outputNoActionHeader();
+            if($onepageId==Ddm::getConfig()->getConfigValue('web/pages/home'))Controller::singleton()->setHomePage(true);
+
+            $params['controller']
+                ->setModuleName('Cms')
+                ->setControllerName('index')
+                ->setActionName('view');
             $params['controller']->resetRunModule();
-            Request::singleton()->setParam('id', $onepageId);
+            Request::singleton()->setParam('id',$onepageId);
         }
         return $this;
     }

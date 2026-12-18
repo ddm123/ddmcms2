@@ -19,9 +19,9 @@ use Ddm\StringHelper;
 class View extends AbstractBlock
 {
 
-    protected mixed $_onepageData = null;
+    protected array|false|null $_onepageData = null;
 
-    protected mixed $_onepageId = null;
+    protected ?int $_onepageId = null;
 
     public function init(): static
     {
