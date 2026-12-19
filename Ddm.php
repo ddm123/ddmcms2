@@ -24,6 +24,7 @@ set_include_path(
 use Config\Model\Config;
 use Language\Model\Language;
 use Ddm\Log;
+use Ddm\ObjectManager;
 
 final class Ddm
 {
@@ -86,7 +87,7 @@ final class Ddm
      */
     public static function getCurrentBaseUrl(): string
     {
-        return Ddm\Controller::singleton()->getCurrentBaseUrl();
+        return ObjectManager::get(Ddm\Controller::class, false)->getCurrentBaseUrl();
     }
 
     /**
@@ -225,8 +226,8 @@ final class Ddm
             foreach ($events as $observer) {
                 $observer['type'] ??= 'new';
                 if (!empty($observer['class']) && !empty($observer['method']) && $observer['type'] != 'disabled') {
-                    $object = $observer['type'] == 'singleton' ? call_user_func([$observer['class'], 'singleton']) : new $observer['class']();
-                    call_user_func([$object, $observer['method']], $data);
+                    $object = $observer['type'] == 'singleton' ? ObjectManager::get($observer['class'], false) : ObjectManager::create($observer['class']);
+                    ObjectManager::invokeMethod($object, $observer['method'], $data);
                 }
             }
         }
@@ -326,7 +327,7 @@ final class Ddm
             if ($languageId == self::$_language->language_id || $languageId == self::$_language->language_code) {
                 self::$_languages[$languageId] = self::$_language;
             } else {
-                self::$_languages[$languageId] = new Language();
+                self::$_languages[$languageId] = ObjectManager::create(Language::class);
                 self::$_languages[$languageId]->loadFromId($languageId);
                 //If not exist, then load the default language
                 if (!self::$_languages[$languageId]->language_code) {
@@ -353,7 +354,7 @@ final class Ddm
             return self::$_helpers[$moduleName];
         }
         $className = '\\' . $moduleName . '\Model\Helper';
-        return self::$_helpers[$moduleName] = new $className();
+        return self::$_helpers[$moduleName] = ObjectManager::create($className);
     }
 
     /**
@@ -362,10 +363,15 @@ final class Ddm
      */
     public static function getSession(?string $namespace = null): Ddm\Session
     {
+        if ($namespace === null || $namespace === '') {
+            return ObjectManager::get(Ddm\Session::class);
+        }
+
         if (isset(self::$_sessions[$namespace])) {
             return self::$_sessions[$namespace];
         }
-        self::$_sessions[$namespace] = new Ddm\Session();
+
+        self::$_sessions[$namespace] = ObjectManager::create(Ddm\Session::class);
         self::$_sessions[$namespace]->init($namespace);
         return self::$_sessions[$namespace];
     }
@@ -394,13 +400,13 @@ final class Ddm
                     set_error_handler(['Ddm', '_errorHandler'], E_ALL);
                     register_shutdown_function(['Ddm', '_onShutdown']);
                 }
-                self::$_config = new Config();
-                self::$_language = new Language();
+                self::$_config = ObjectManager::create(Config::class);
+                self::$_language = ObjectManager::create(Language::class);
                 if (!self::isInstalled() && !isset($_SERVER['CMS_INSTALL'])) {
-                    Ddm\Request::singleton()->redirect(self::getCurrentBaseUrl() . 'install/');
+                    ObjectManager::get(Ddm\Request::class, false)->redirect(self::getCurrentBaseUrl() . 'install/');
                     return;
                 } elseif (!isset($_SERVER['CMS_INSTALL'])) {
-                    $install = new Core\Model\Install();
+                    $install = ObjectManager::create(Core\Model\Install::class);
                     $install->applyInstall();
                 }
 

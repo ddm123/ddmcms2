@@ -14,8 +14,6 @@ use Http\Server\Vars;
 class Request
 {
 
-    protected static ?Request $_instance = null;
-
     protected static ?Vars $_server = null;
 
     protected array $_params = [];
@@ -29,16 +27,6 @@ class Request
     }
 
     /**
-     * 使用单例模式
-     *
-     * @return \Ddm\Request
-     */
-    public static function singleton(): Request
-    {
-        return self::$_instance === null ? self::$_instance = new Request() : self::$_instance;
-    }
-
-    /**
      * 获取$_GET数组某元素的值, 如果$isNum参数为false, 则会直接返回原值, 例如:Is your name O'reilly?不会返回Is your name O\'reilly?";
      *
      * @param string $key
@@ -48,7 +36,7 @@ class Request
      */
     public static function get(string $key, bool|string $isNum = false, mixed $default = ''): mixed
     {
-        return self::singleton()->getParam($key, 'get', $isNum, $default);
+        return ObjectManager::get(self::class, false)->getParam($key, 'get', $isNum, $default);
     }
 
     /**
@@ -61,7 +49,7 @@ class Request
      */
     public static function post(string $key, bool|string $isNum = false, mixed $default = ''): mixed
     {
-        return self::singleton()->getParam($key, 'post', $isNum, $default);
+        return ObjectManager::get(self::class, false)->getParam($key, 'post', $isNum, $default);
     }
 
     /**

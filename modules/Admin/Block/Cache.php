@@ -5,7 +5,6 @@ namespace Admin\Block;
 use Core\Block\AbstractBlock;
 use Admin\Block\Grid;
 use Ddm;
-use Ddm\Cache as DdmCache;
 
 /**
  * 这不是一个自由软件！您只能在不用于商业目的的前提下对程序代码进行修改和使用；
@@ -20,6 +19,13 @@ class Cache extends AbstractBlock
     protected array $_items = [];
 
     protected ?Grid $_grid = null;
+
+    public function __construct(
+        private \Ddm\Cache $_ddmCache,
+        ?array $data = null
+    ) {
+        parent::__construct($data);
+    }
 
     /**
      * @return $this
@@ -111,7 +117,7 @@ class Cache extends AbstractBlock
         foreach ($this->getItem() as $itemOption) {
             $itemTags = array_merge($itemTags, explode(',', strtoupper($itemOption['tags'])));
         }
-        $allCacheTags = DdmCache::singleton()->getCache()->getAllTags();
+        $allCacheTags = $this->_ddmCache->getCache()->getAllTags();
         $tags = array_diff($allCacheTags, $itemTags);
         if ($tags) {
             $this->addItem('other', ['tags' => implode(',', $tags), 'label' => Ddm::getTranslate('admin')->translate('其它缓存'), 'description' => Ddm::getTranslate('admin')->translate('还有一些没有在上面列出来的其它缓存')]);

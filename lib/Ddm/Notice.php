@@ -12,6 +12,10 @@ namespace Ddm;
 class Notice
 {
 
+    protected Cookie $_cookie;
+
+    protected StringHelper $_stringHelper;
+
     protected string $_cookieVarname = 'notice';
 
     protected int $_cookieLifetime = 600;
@@ -21,8 +25,14 @@ class Notice
     /**
      * @param bool $getCookie
      */
-    public function __construct(bool $getCookie = true)
-    {
+    public function __construct(
+        Cookie $cookie,
+        StringHelper $stringHelper,
+        bool $getCookie = true
+    ) {
+        $this->_cookie = $cookie;
+        $this->_stringHelper = $stringHelper;
+
         if ($getCookie) {
             $this->_getNoticesFromCookie();
         }
@@ -48,10 +58,10 @@ class Notice
      */
     protected function _getNoticesFromCookie(): array
     {
-        $notices = Cookie::singleton()->get($this->_cookieVarname);
+        $notices = $this->_cookie->get($this->_cookieVarname);
         if ($notices) {
-            Cookie::singleton()->delete($this->_cookieVarname, null, null, null, true);
-            if ($notices = unserialize(StringHelper::singleton()->base64Decode($notices))) {
+            $this->_cookie->delete($this->_cookieVarname, null, null, null, true);
+            if ($notices = unserialize($this->_stringHelper->base64Decode($notices))) {
                 $this->_notices = $notices;
             }
         }
@@ -112,8 +122,8 @@ class Notice
     public function save(): static
     {
         if ($this->_notices && !headers_sent()) {
-            $notices = StringHelper::singleton()->base64Encode(serialize($this->_notices));
-            Cookie::singleton()->set($this->_cookieVarname, $notices, $this->_cookieLifetime, null, null, null, true);
+            $notices = $this->_stringHelper->base64Encode(serialize($this->_notices));
+            $this->_cookie->set($this->_cookieVarname, $notices, $this->_cookieLifetime, null, null, null, true);
             $this->_notices = [];
         }
         return $this;

@@ -14,23 +14,6 @@ use Ddm;
 class StringHelper
 {
 
-    protected static ?StringHelper $_instance = null;
-
-    public function __construct()
-    {
-        //;
-    }
-
-    /**
-     * 使用单例模式
-     *
-     * @return \Ddm\StringHelper
-     */
-    public static function singleton(): StringHelper
-    {
-        return self::$_instance === null ? (self::$_instance = new static()) : self::$_instance;
-    }
-
     /**
      * Escape html entities
      *

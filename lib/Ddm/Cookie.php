@@ -44,16 +44,6 @@ class Cookie
     }
 
     /**
-     * 使用单例模式
-     *
-     * @return \Ddm\Cookie
-     */
-    public static function singleton(): Cookie
-    {
-        return self::$_instance === null ? self::$_instance = new Cookie() : self::$_instance;
-    }
-
-    /**
      * Retrieve Domain for cookie
      * @return string|null
      */

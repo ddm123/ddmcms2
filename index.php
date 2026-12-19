@@ -9,4 +9,5 @@
  */
 require 'Ddm.php';
 Ddm::init();
-Ddm\Controller::singleton()->run();
+
+Ddm\ObjectManager::get(Ddm\Controller::class, false)->run();

@@ -18,6 +18,14 @@ use Ddm\StringHelper;
 class Edit extends Form
 {
 
+    public function __construct(
+        protected Group $_groupModel,
+        StringHelper $_stringHelper,
+        ?array $data = null
+    ) {
+        parent::__construct($_stringHelper, $data);
+    }
+
     /**
      * @return $this
      */
@@ -56,7 +64,7 @@ class Edit extends Form
      */
     protected function _getGroupsElement(): array
     {
-        $allGroups = Group::singleton()->getResource()->getAllGroups();
+        $allGroups = $this->_groupModel->getResource()->getAllGroups();
         $groups = $this->getAdmin() ? $this->getAdmin()->getGroups() : [];
         $position = [];
         $i = 0;
@@ -65,7 +73,14 @@ class Edit extends Form
         }
         $groupList = [];
         foreach ($allGroups as $groupId => $groupName) {
-            $groupList[] = ['value' => isset($position[$groupId]) ? $position[$groupId] : $groupId, 'label' => $groupName, 'name' => 'groups[' . $groupId . ']', 'id' => 'group-' . $groupId, 'title' => StringHelper::singleton()->escapeHtml($groupName), 'checked' => isset($groups[$groupId]) ? 'checked' : null];
+            $groupList[] = [
+                'value' => isset($position[$groupId]) ? $position[$groupId] : $groupId,
+                'label' => $groupName,
+                'name' => 'groups[' . $groupId . ']',
+                'id' => 'group-' . $groupId,
+                'title' => $this->_stringHelper->escapeHtml($groupName),
+                'checked' => isset($groups[$groupId]) ? 'checked' : null
+            ];
         }
         return $groupList;
     }

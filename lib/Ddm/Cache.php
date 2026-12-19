@@ -3,6 +3,7 @@
 namespace Ddm;
 
 use Ddm;
+use Ddm\ObjectManager;
 
 /**
  * 这不是一个自由软件！您只能在不用于商业目的的前提下对程序代码进行修改和使用；
@@ -13,8 +14,6 @@ use Ddm;
  */
 class Cache
 {
-
-    protected static ?Cache $_instance = null;
 
     protected static bool $_registerShutdown = false;
 
@@ -37,16 +36,6 @@ class Cache
     }
 
     /**
-     * 使用单例模式
-     *
-     * @return \Ddm\Cache
-     */
-    public static function singleton(): Cache
-    {
-        return self::$_instance === null ? (self::$_instance = new static()) : self::$_instance;
-    }
-
-    /**
      * 保存存一条缓存数据
      *
      * @param string $id
@@ -57,7 +46,7 @@ class Cache
      */
     public static function save(string $id, mixed $data, ?array $tags = null, int $lifetime = 0): bool
     {
-        return self::singleton()->set($id, $data, $tags, $lifetime);
+        return ObjectManager::get(self::class, false)->set($id, $data, $tags, $lifetime);
     }
 
     /**
@@ -68,7 +57,7 @@ class Cache
      */
     public static function load(string $id): mixed
     {
-        return self::singleton()->get($id);
+        return ObjectManager::get(self::class, false)->get($id);
     }
 
     /**
@@ -79,7 +68,7 @@ class Cache
      */
     public static function remove(string $id): Cache
     {
-        return self::singleton()->delete($id);
+        return ObjectManager::get(self::class, false)->delete($id);
     }
 
     /**
@@ -89,7 +78,7 @@ class Cache
      */
     public static function clear(): bool
     {
-        return self::singleton()->getCache()->clear();
+        return ObjectManager::get(self::class, false)->getCache()->clear();
     }
 
     /**

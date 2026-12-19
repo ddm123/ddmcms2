@@ -18,6 +18,10 @@ use Ddm\Db;
 abstract class AbstractStep
 {
 
+    public readonly Ddm\Controller $controller;
+
+    public readonly Cache $cache;
+
     protected array $_steps = [];
 
     protected string $_title = '安装界面';
@@ -27,6 +31,14 @@ abstract class AbstractStep
     protected string $_headerTemplate = 'header.phtml';
 
     protected string $_footerTemplate = 'footer.phtml';
+
+    public function __construct(
+        Ddm\Controller $controller,
+        Cache $cache
+    ) {
+        $this->controller = $controller;
+        $this->cache = $cache;
+    }
 
     /**
      * @param string $title
@@ -79,7 +91,7 @@ abstract class AbstractStep
      */
     public function clearCache(): static
     {
-        $cacheDevice = Cache::singleton()->getCache();
+        $cacheDevice = $this->cache->getCache();
         /** @var File|Sqlite $cacheDevice */
         if ($cacheDevice instanceof File) {
             if (!is_dir($cacheDevice->getCacheDir())) {

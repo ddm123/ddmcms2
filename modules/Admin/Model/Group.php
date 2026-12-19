@@ -27,20 +27,9 @@ class Group extends AbstractModel
 
     public const ALLOW_TYPE_DELETE = 'delete';
 
-    protected static mixed $_instance = null;
-
     protected array $_adminAllows = [];
 
     protected mixed $_allows = null;
-
-    /**
-     * 使用单例模式
-     * @return \Admin\Model\Group
-     */
-    public static function singleton(): Group
-    {
-        return self::$_instance === null ? self::$_instance = new Group() : self::$_instance;
-    }
 
     /**
      * @param int $adminId

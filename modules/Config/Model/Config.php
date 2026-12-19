@@ -14,7 +14,7 @@ use Ddm\Cache;
  * @copyright (c) 2010-2014 DDMCMS http://jinshui8.com/
  */
 /**
- * @method \Config\Model\Resource\Config getResource
+ * @method \Config\Model\Resource\Config getResource()
  */
 class Config extends AbstractModel
 {
@@ -33,9 +33,10 @@ class Config extends AbstractModel
 
     private string $_configCachePath = '';
 
-    public function __construct()
+    public function __construct(?array $data = null)
     {
-        parent::__construct();
+        parent::__construct($data);
+
         $this->_xmlConfigFile = SITE_ROOT . self::XML_CONFIG_FILE;
         $this->_configCachePath = SITE_ROOT . '/data/cache/configs';
         //is_dir($this->_configCachePath) or mkdir($this->_configCachePath, 0700, true);

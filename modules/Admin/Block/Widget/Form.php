@@ -46,6 +46,13 @@ class Form extends AbstractBlock
 
     public string $formId = 'edit-form';
 
+    public function __construct(
+        protected StringHelper $_stringHelper,
+        ?array $data = null
+    ) {
+        parent::__construct($data);
+    }
+
     /**
      * @return $this
      */
@@ -381,7 +388,7 @@ class Form extends AbstractBlock
             $value = '';
         }
         $html .= '<textarea' . $this->_getProperties($data) . '>';
-        $value == '' or $html .= StringHelper::singleton()->escapeHtml($value);
+        $value == '' or $html .= $this->_stringHelper->escapeHtml($value);
         $html .= '</textarea>';
         return $html;
     }
@@ -392,14 +399,14 @@ class Form extends AbstractBlock
         $html = '<span id="' . $id . '"';
         empty($data['class']) or $html .= ' class="' . $data['class'] . '"';
         if (!empty($data['verify'])) {
-            $html .= ' verify="' . ($data['verify'] === true ? '1' : StringHelper::singleton()->escapeHtml($data['verify'])) . '"';
+            $html .= ' verify="' . ($data['verify'] === true ? '1' : $this->_stringHelper->escapeHtml($data['verify'])) . '"';
             unset($data['verify']);
         }
         if (!empty($data['errormsg'])) {
-            $html .= ' errormsg="' . StringHelper::singleton()->escapeHtml($data['errormsg']) . '"';
+            $html .= ' errormsg="' . $this->_stringHelper->escapeHtml($data['errormsg']) . '"';
             unset($data['errormsg']);
         } else {
-            $html .= ' errormsg="' . StringHelper::singleton()->escapeHtml(Ddm::getTranslate('core')->translate('这是必填项')) . '"';
+            $html .= ' errormsg="' . $this->_stringHelper->escapeHtml(Ddm::getTranslate('core')->translate('这是必填项')) . '"';
         }
         $html .= '></span>';
         $js = $jsvarname = '';
@@ -558,7 +565,7 @@ class Form extends AbstractBlock
 
     public function getLabelHtml(array $data): mixed
     {
-        return empty($data['html']) ? StringHelper::singleton()->escapeHtml($data['value']) : $data['html'];
+        return empty($data['html']) ? $this->_stringHelper->escapeHtml($data['value']) : $data['html'];
     }
 
     /**
@@ -628,7 +635,7 @@ class Form extends AbstractBlock
             if ($value === null || $value === false || isset($this->_excludeProperties[$key]) || isset($additionalExcludeProperties[$key])) {
                 continue;
             }
-            is_numeric($value) or $value = StringHelper::singleton()->escapeHtml($value);
+            is_numeric($value) or $value = $this->_stringHelper->escapeHtml($value);
             $html .= " {$key}=\"{$value}\"";
         }
         return $html;

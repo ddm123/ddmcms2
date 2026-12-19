@@ -17,13 +17,20 @@ use Ddm\Db;
 class Dashboard extends AbstractBlock
 {
 
+    public function __construct(
+        private Timezone $_timezoneModel,
+        ?array $data = null
+    ) {
+        parent::__construct($data);
+    }
+
     /**
      * @return string
      */
     public function getTimezoneName(): string
     {
         $timezoneName = Ddm::getHelper('core')->getDateTime()->getTimezone()->getName();
-        $timezoneNameLabel = Timezone::singleton()->getTimezones($timezoneName);
+        $timezoneNameLabel = $this->_timezoneModel->getTimezones($timezoneName);
         return $timezoneNameLabel ? $timezoneNameLabel : $timezoneName;
     }
 

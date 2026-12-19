@@ -19,6 +19,13 @@ class Profile extends Form
 
     private mixed $_admin = null;
 
+    public function __construct(
+        private Timezone $_timezoneModel,
+        ?array $data = null
+    ) {
+        parent::__construct($data);
+    }
+
     /**
      * @return $this
      */
@@ -57,7 +64,7 @@ class Profile extends Form
     public function timezonesToJson(): string
     {
         $timezones = [['', Ddm::getTranslate('admin')->translate('使用配置的设定')]];
-        foreach (Timezone::singleton()->getAllOptions(false) as $option) {
+        foreach ($this->_timezoneModel->getAllOptions(false) as $option) {
             $timezones[] = [$option['value'], $option['label']];
         }
         return json_encode($timezones);
@@ -66,7 +73,7 @@ class Profile extends Form
     public function getUseDateTimezoneSelected(): mixed
     {
         $useTimezone = $this->getAdmin()->getExtra('use_timezone');
-        if ($useTimezone && $timezone = Timezone::singleton()->getTimezones($useTimezone)) {
+        if ($useTimezone && $timezone = $this->_timezoneModel->getTimezones($useTimezone)) {
             $useDateTimezone = '["' . $useTimezone . '","' . addslashes($timezone) . '"]';
         } else {
             $useDateTimezone = '["","' . Ddm::getTranslate('admin')->translate('使用配置的设定') . '"]';

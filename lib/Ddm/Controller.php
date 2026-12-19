@@ -3,6 +3,7 @@
 namespace Ddm;
 
 use Ddm;
+use Ddm\ObjectManager;
 use Language\Model\Language;
 
 /**
@@ -15,7 +16,7 @@ use Language\Model\Language;
 class Controller
 {
 
-    protected static mixed $_instance = null;
+    protected ?Request $_request = null;
 
     protected ?string $_rootPath = null;
 
@@ -49,19 +50,10 @@ class Controller
 
     private ?bool $_checkAccessResult = null;
 
-    private function __construct()
-    {
-        //
-    }
-
-    /**
-     * 使用单例模式
-     *
-     * @return \Ddm\Controller
-     */
-    public static function singleton(): Controller
-    {
-        return self::$_instance === null ? self::$_instance = new static() : self::$_instance;
+    public function __construct(
+        Request $request
+    ) {
+        $this->_request = $request;
     }
 
     /**
@@ -119,13 +111,13 @@ class Controller
             if (isset($p2[1])) {
                 foreach ($p2 as $x => $_p) {
                     if ($x % 2 == 0) {
-                        Request::singleton()->setParam($_p, isset($p2[1 + $x]) ? $p2[1 + $x] : '');
+                        $this->_request->setParam($_p, isset($p2[1 + $x]) ? $p2[1 + $x] : '');
                     }
                 }
             }
             $result = true;
         } else {
-            Request::singleton()->setParam($k, $v);
+            $this->_request->setParam($k, $v);
         }
         return $result;
     }
@@ -295,7 +287,7 @@ class Controller
                     if (Ddm::getLanguage()->isUrlIncludeLanguage()) {
                         $allLanguage = Ddm::getLanguage()->getAllLanguage(true);
                         if (isset($allLanguage[$p[0]])) {
-                            Request::singleton()->setParam(Language::LANGUAGE_URL_VARNAME, $p[0]);
+                            $this->_request->setParam(Language::LANGUAGE_URL_VARNAME, $p[0]);
                             array_shift($p);
                         }
                     }
@@ -591,8 +583,11 @@ class Controller
         if (file_exists(SITE_ROOT . '/404.php')) {
             include SITE_ROOT . '/404.php';
         } else {
-            Ddm::dispatchEvent('controller_call_noaction_before', ['controller' => self::singleton()]);
-            echo self::singleton()->get404PageHtml();
+            $controller = ObjectManager::get(self::class, false);
+            Ddm::dispatchEvent('controller_call_noaction_before', [
+                'controller' => $controller
+            ]);
+            echo $controller->get404PageHtml();
         }
     }
 
@@ -603,8 +598,12 @@ class Controller
     public static function noPermissionAction(): void
     {
         self::outputNoPermissionActionHeader();
-        Ddm::dispatchEvent('controller_call_nopermissionaction_before', ['controller' => self::singleton()]);
-        echo self::singleton()->get403PageHtml();
+
+        $controller = ObjectManager::get(self::class, false);
+        Ddm::dispatchEvent('controller_call_nopermissionaction_before', [
+            'controller' => $controller
+        ]);
+        echo $controller->get403PageHtml();
     }
 
     /**

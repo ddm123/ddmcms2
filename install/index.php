@@ -19,7 +19,7 @@ require '../Ddm.php';
 Ddm::init(0);
 $configFile = SITE_ROOT . Config\Model\Config::XML_CONFIG_FILE;
 if (is_file($configFile)) {
-    Ddm\Request::singleton()->redirect('../', 301);
+    Ddm\ObjectManager::get(Ddm\Request::class, false)->redirect('../', 301);
     exit;
 }
 $steps = ['welcome', 'check', 'setting', 'setup'];
@@ -27,5 +27,5 @@ $step = isset($_GET['step']) && in_array($_GET['step'] = strtolower($_GET['step'
 $className = 'Step\\' . $step;
 require SITE_ROOT . "/install/Step/AbstractStep.php";
 require SITE_ROOT . "/install/Step/{$step}.php";
-$install = new $className();
+$install = Ddm\ObjectManager::create($className);
 $install->setSteps($steps)->run();

@@ -14,11 +14,11 @@ use Ddm;
 class Session extends DataObject
 {
 
-    protected static ?Session $_instance = null;
-
     protected ?string $_sessionSaveHandler = null;
 
-    public function __construct()
+    public function __construct(
+        protected Cookie $_cookie
+    )
     {
         //没有调用父类的构造函数
     }
@@ -40,20 +40,6 @@ class Session extends DataObject
     }
 
     /**
-     * 使用单例模式
-     *
-     * @return \Ddm\Session
-     */
-    public static function singleton(): Session
-    {
-        if (self::$_instance === null) {
-            self::$_instance = new static();
-            self::$_instance->init();
-        }
-        return self::$_instance;
-    }
-
-    /**
      * @param string $sessionName
      * @return $this
      */
@@ -70,11 +56,11 @@ class Session extends DataObject
             $handlerObject = new $handler();
             $handlerObject->setSaveHandler();
         }
-        $cookieLifetime = Cookie::singleton()->getLifetime();
-        session_set_cookie_params((int) $cookieLifetime, Cookie::singleton()->getPath(), Cookie::singleton()->getDomain(), Cookie::singleton()->isSecure(), Cookie::singleton()->getHttponly());
+        $cookieLifetime = $this->_cookie->getLifetime();
+        session_set_cookie_params((int) $cookieLifetime, $this->_cookie->getPath(), $this->_cookie->getDomain(), $this->_cookie->isSecure(), $this->_cookie->getHttponly());
         $this->setSessionName($sessionName)->setSessionId();
         session_start();
-        $cookieLifetime and Cookie::singleton()->set(session_name(), session_id(), $cookieLifetime, Cookie::singleton()->getPath(), Cookie::singleton()->getDomain(), Cookie::singleton()->isSecure(), Cookie::singleton()->getHttponly(), '');
+        $cookieLifetime and $this->_cookie->set(session_name(), session_id(), $cookieLifetime, $this->_cookie->getPath(), $this->_cookie->getDomain(), $this->_cookie->isSecure(), $this->_cookie->getHttponly(), '');
         return $this;
     }
 
